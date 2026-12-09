@@ -192,6 +192,8 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
 .dates div{display:grid;grid-template-columns:24cqi 1fr;gap:2cqi;align-items:end;font:700 3.6cqi Nunito}
 .dates i{border-bottom:.35cqi solid #2b2a3340;height:6cqi}
 .why p:only-child{grid-column:1/-1}
+.dl{display:inline-block;font:800 15px Nunito;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:999px;padding:5px 14px;text-decoration:none}
+.dl:hover{background:var(--ink);color:#fff}
 @media (max-width:760px){
  .ages button span{display:none}
  .bar .wrap{gap:8px 10px;padding:8px 0}
@@ -583,7 +585,7 @@ BOOK['11-14']=()=>[
 let AGE='2-4';
 function render(){const a=AGES[AGE];const R=document.documentElement.style;R.setProperty('--ac',a.ac);R.setProperty('--fg',a.fg);
  const S=[covers(AGE),antes(AGE),...BOOK[AGE](),...todos()];
- $('spreads').innerHTML=`<div class="agehead"><span style="color:${a.ac}">${ci(a.ic)}</span><div><h2>${a.n} · ${a.c}</h2><p>${a.intro}</p></div></div>`+
+ $('spreads').innerHTML=`<div class="agehead"><span style="color:${a.ac}">${ci(a.ic)}</span><div><h2>${a.n} · ${a.c}</h2><p>${a.intro}</p><p style="margin-top:8px"><a class="dl" href="pdf/CERCA-${AGE}-tiro-retiro.pdf" download>Descargar PDF para imprimir (tiro y retiro, carta)</a> <span style="font-size:14px">· 2 hojas por cara, doble cara volteando por el borde corto, doblar al medio y corchetear.</span></p></div></div>`+
  S.map(s=>`<section class="sp" id="${s.id}"><div class="sphead">${s.stg?`<span class="stg" style="--ac:${s.stg==='todos'?'#33263F':'#3f5aa8'}">${st(s.stg)}</span><span class="st" style="--ac:${s.stg==='todos'?'#33263F':'#3f5aa8'}">${STN[s.stg]}</span>`:''}<h2>${s.t}</h2></div>
  <div class="book ${s.book||''} ${a.teen?'teen':''}">${s.pages.join('')}</div><div class="why">${s.why.map(w=>`<p>${w}</p>`).join('')}</div></section>`).join('');
  let n=0;document.querySelectorAll('#spreads .pg').forEach(p=>{const e=p.querySelector('.pgn');if(p.classList.contains('cover'))e.remove();else e.textContent=++n});
@@ -598,7 +600,26 @@ function fillName(){const v=who.value.trim();document.querySelectorAll('.nm').fo
 who.addEventListener('input',fillName);
 $('solo').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);$('spreads').classList.toggle('solo',on)});
 {const m=/edad-([\d-]+)/.exec(location.hash);if(m&&AGES[m[1]])AGE=m[1]}
-render();setBar();
+function printBook(k){AGE=k;const a=AGES[k],R=document.documentElement.style;R.setProperty('--ac',a.ac);R.setProperty('--fg',a.fg);
+ let pages=[covers(k),antes(k),...BOOK[k](),...todos()].flatMap(s=>s.pages);
+ const backc=pages.pop();
+ while((pages.length+1)%4)pages.push(P('','#fffdf9','',`<p class="tag" style="color:#2b2a3399">Notas</p>${lines(16)}`));
+ pages.push(backc);const n=pages.length;
+ pages=pages.map((h,i)=>h.replace('<span class="pgn"></span>',i===0||i===n-1?'':`<span class="pgn">${i+1}</span>`));
+ const order=[];for(let i=0;i<n/2;i+=2)order.push([n-1-i,i],[i+1,n-2-i]);
+ document.querySelectorAll('body>*:not(svg):not(script)').forEach(e=>e.remove());
+ document.title=`CERCA ${a.s} · imprimir tiro y retiro`;
+ const st=document.createElement('style');st.textContent=`@page{size:11in 8.5in;margin:0}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#ddd}
+ .sheet{width:11in;height:8.5in;display:grid;grid-template-columns:1fr 1fr;break-after:page;overflow:hidden;background:#fff;margin:0 auto}
+ .sheet .pg{aspect-ratio:auto;height:8.5in}
+ .sheet .pg:first-child{box-shadow:inset -1px 0 0 #00000010}
+ @media screen{.sheet{margin:20px auto;box-shadow:0 4px 20px #0003}}`;document.head.appendChild(st);
+ const w=document.createElement('div');w.innerHTML=order.map(([l,r])=>`<div class="sheet ${a.teen?'teen':''}">${pages[l]}${pages[r]}</div>`).join('');document.body.appendChild(w);
+ document.body.dataset.ready=n}
+const PR=new URLSearchParams(location.search).get('imprimir');
+if(PR&&AGES[PR])printBook(PR);else{render();setBar()}
 </script>
 </body>
 </html>
