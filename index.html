@@ -96,6 +96,8 @@ section.sp>*{width:var(--bw);margin-inline:auto}
 .pick{display:flex;gap:3cqi;margin-top:3cqi}
 .pick figure{margin:0;flex:1;text-align:center;font-family:"Patrick Hand";font-size:4.6cqi;border:.5cqi dashed #2b2a3366;border-radius:50%;aspect-ratio:1;display:grid;place-content:center;padding:2cqi}
 .pick svg{width:13cqi;height:13cqi;display:block;margin:0 auto}
+.pick figure{min-width:0;line-height:1.05}
+.pick.four figure{padding:1cqi;font-size:3.8cqi}.pick.four svg{width:10cqi;height:10cqi}
 .qrow{display:flex;flex-direction:column;justify-content:center;height:15.4cqi;margin-bottom:2.4cqi}
 .q{display:flex;align-items:center;gap:3cqi}
 .q .bub{position:relative;background:#fff;border-radius:6cqi;padding:2cqi 5cqi;font-family:"Patrick Hand";font-size:6.2cqi;line-height:1.05}
@@ -108,9 +110,9 @@ section.sp>*{width:var(--bw);margin-inline:auto}
 .mem div{display:grid;grid-template-columns:9cqi 1fr;gap:3cqi;align-items:end;font-family:"Patrick Hand";font-size:4.8cqi;line-height:1.05}
 .mem svg{width:9cqi;height:9cqi}
 .mem span{border-bottom:.35cqi solid #2b2a3366;padding-bottom:1.6cqi}
-.cover h1{font-size:20cqi;letter-spacing:.02em;color:#2b2a33}
+.cover h1{font-size:16cqi;letter-spacing:.02em;color:#2b2a33}
 .cover .sub{font-family:"Patrick Hand";font-size:6.4cqi;line-height:1.15;margin-top:1cqi}
-.cover .own{margin-top:auto;font-family:"Patrick Hand";font-size:5.4cqi}
+.cover .own{margin:auto 0 2cqi;font-family:"Patrick Hand";font-size:5.4cqi}
 
 /* comparar y grupo */
 .band{margin-top:clamp(60px,10vh,110px);padding:clamp(40px,7vh,70px) 0;background:#faf8f4;border-top:1px solid var(--line)}
@@ -145,17 +147,73 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
  .cmp{min-width:640px}
 }
 @media print{.bar,.why,.band,.hero,footer{display:none}.book{box-shadow:none;break-inside:avoid;margin-bottom:10mm}}
+
+/* ---- por edad ---- */
+.ages{display:flex;gap:6px;flex-wrap:wrap}
+.ages button{--c:#999;font:800 14px Nunito;color:var(--ink);background:#fff;border:2px solid var(--c);border-radius:999px;padding:4px 12px 4px 6px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.ages button svg{width:22px;height:22px;flex:none}
+.ages button span{font-weight:600;color:var(--mute)}
+.ages button[aria-pressed=true]{background:var(--c);color:var(--fg)}
+.ages button[aria-pressed=true] span{color:inherit;opacity:.85}
+.agehead{display:flex;align-items:center;gap:18px;padding-top:clamp(24px,4vh,44px)}
+.agehead svg{width:54px;height:54px;flex:none}
+.agehead h2{font-size:clamp(30px,3.4vw,44px)}
+.agehead p{margin:2px 0 0;color:var(--mute);max-width:70ch}
+.sphead .stg{width:30px;height:30px;align-self:center;color:var(--ac)}
+.sphead{flex-wrap:wrap;row-gap:2px}
+.sphead .st{white-space:nowrap;font:800 12px Nunito;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+.cband{margin:0 -8cqi -7cqi;padding:3.4cqi 8cqi;background:var(--ac);color:var(--fg);display:flex;align-items:center;gap:3cqi;font:800 4.2cqi Nunito}
+.cband svg{width:8cqi;height:8cqi}
+.cband span{font-weight:600;opacity:.85}
+.stmark{position:absolute;top:3.4cqi;right:4cqi;width:6cqi;height:6cqi;color:#2b2a3366}
+.who{display:grid;gap:3cqi;margin-top:1cqi}
+.who div{background:#fff;border-radius:3cqi;padding:3cqi 3.4cqi;font:600 3.2cqi/1.4 Nunito;color:var(--ink)}
+.who b{display:block;font:800 2.5cqi Nunito;letter-spacing:.12em;text-transform:uppercase;color:var(--ac2,var(--adult));margin-bottom:.6cqi}
+.who ul{margin:0;padding-left:1.1em}
+.ck{list-style:none;padding:0;margin:2cqi 0;display:grid;gap:2.2cqi}
+.ck li{display:flex;gap:2.6cqi;align-items:center;font-size:5cqi;line-height:1.1}
+.ck li::before{content:"";width:4.6cqi;height:4.6cqi;border:.55cqi solid currentColor;border-radius:1.2cqi;flex:none;opacity:.7}
+.ck li svg{width:8cqi;height:8cqi;flex:none}
+.lines{display:grid;gap:0;margin:1cqi 0 3cqi}
+.lines i{display:block;border-bottom:.35cqi solid #2b2a3340;height:8.6cqi}
+.lbl{font:800 2.6cqi Nunito;letter-spacing:.12em;text-transform:uppercase;color:#2b2a3399;margin-top:3cqi}
+.ring{position:relative;aspect-ratio:1;width:84%;margin:2cqi auto 3cqi}
+.ring>span{position:absolute;width:30%;aspect-ratio:1;border:.55cqi dashed #2b2a3366;border-radius:50%;transform:translate(-50%,-50%);display:grid;place-items:end center;padding-bottom:4cqi;font:600 2.5cqi Nunito;color:#2b2a3377;background:#ffffff80}
+.ring>svg{position:absolute;left:50%;top:50%;width:30%;transform:translate(-50%,-50%)}
+.letter{background:#fff;border-radius:2cqi;padding:5cqi 5cqi 2cqi;box-shadow:0 .6cqi 2cqi #0001;margin-top:2cqi;transform:rotate(1.2deg)}
+.letter .lines{margin:0}
+.teen .kid{font-family:Nunito,system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.teen .k1{font-size:8.4cqi}.teen .k2{font-size:6.2cqi}.teen .k3{font-size:4.8cqi;font-weight:700}
+.teen .ck li{font-family:Nunito;font-weight:700;font-size:4.2cqi}
+.quote{font:800 9.6cqi/1.08 Nunito;letter-spacing:-.02em;color:var(--qc,#2b2a33)}
+.quote em{font-style:normal;background:linear-gradient(transparent 58%,var(--ac) 58%)}
+.big svg{width:100%;display:block}
+.dates{display:grid;gap:2.4cqi;margin-top:2cqi}
+.dates div{display:grid;grid-template-columns:24cqi 1fr;gap:2cqi;align-items:end;font:700 3.6cqi Nunito}
+.dates i{border-bottom:.35cqi solid #2b2a3340;height:6cqi}
+.why p:only-child{grid-column:1/-1}
+@media (max-width:760px){
+ .ages button span{display:none}
+ .bar .wrap{gap:8px 10px;padding:8px 0}
+ .ages{gap:4px;width:100%;flex-wrap:nowrap}
+ .ages button{flex:1;justify-content:center;font-size:13px;padding:3px 6px;gap:4px}
+ .ages button svg{width:16px;height:16px}
+ .bar label{font-size:13px;gap:4px}
+ .tg{font-size:13px;padding:4px 10px}
+ .agehead svg{width:40px;height:40px}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <filter id="wb" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
 <filter id="wb2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+<linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b6aa8"/><stop offset=".55" stop-color="#c49aa8"/><stop offset="1" stop-color="#f6c99a"/></linearGradient>
 </defs></svg>
 
 <header class="hero wrap">
- <h1>CERCA, <em>iteración 2</em><br>un libro para mirar juntos</h1>
- <p>La misma información de la libreta, pero el niño o niña <b>mira las imágenes</b> mientras el adulto lee en voz alta. Lo que solo es para el adulto va <b>siempre abajo, en letra chica azul</b>, en el mismo pliego. No hay que dar vuelta la hoja para entender nada. El color pasa de frío a cálido y la flor crece, igual que en la rueda.</p>
+ <h1>CERCA, <em>un libro por edad</em><br>para mirar juntos</h1>
+ <p>El niño o niña <b>mira las imágenes</b> mientras el adulto lee en voz alta. Lo que es solo para el adulto va <b>siempre abajo, en letra chica azul</b>, en el mismo pliego. Cada edad tiene su libro: el mismo sistema, las mismas cuatro etapas, pero lo que se muestra cambia con lo que el niño entiende.</p>
  <div class="keys">
   <span><i style="background:#cfdbea"></i>al principio: frío</span>
   <span><i style="background:#f6d3b0"></i>al final: cálido</span>
@@ -165,25 +223,26 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
 </header>
 
 <div class="bar"><div class="wrap">
- <label>Quien murió, como le dice: <input type="text" id="who" placeholder="tata" maxlength="18" autocomplete="off"></label>
- <button class="tg" id="solo" aria-pressed="false">Ver solo lo que mira el niño</button>
- <nav><a href="#s1">Tapa</a><a href="#s3">Noticia</a><a href="#s5">Velorio</a><a href="#s7">Preguntas</a><a href="#s8">Recuerdos</a><a href="#formatos">Formatos</a><a href="#grupo">Grupo</a></nav>
+ <div class="ages" id="ages" role="group" aria-label="Edad"></div>
+ <label>Quien murió: <input type="text" id="who" placeholder="tata" maxlength="18" autocomplete="off"></label>
+ <button class="tg" id="solo" aria-pressed="false">Solo lo que mira el niño</button>
+ <nav id="stnav"></nav>
 </div></div>
 
 <main class="wrap" id="spreads"></main>
 
 <section class="band" id="formatos"><div class="wrap">
- <h2>Tres formatos, el mismo contenido</h2>
- <p class="lede">El contenido de ustedes está bueno. Lo que falla es el soporte: decide quién lo mira, cuánto se lee y en qué momento sirve.</p>
+ <h2>Cómo encaja con el kit</h2>
+ <p class="lede">El kit del grupo tiene tres piezas: el ayuda memoria en escalón, el libro de recuerdos «Así era» y la caja «Lo que queda». Este libro no reemplaza al escalón: lo complementa. El escalón le habla al adulto en las primeras horas; el libro es para sentarse con el niño.</p>
  <div class="scroll"><table class="cmp">
-  <thead><tr><th></th><th>Libreta actual</th><th>Pantonera</th><th>Libro para mirar juntos</th></tr></thead>
+  <thead><tr><th></th><th>Ayuda memoria en escalón</th><th>Libro para mirar juntos</th></tr></thead>
   <tbody>
-   <tr><th>Quién lo mira</th><td>Solo el adulto. El niño no tiene nada que ver.</td><td>El adulto. Las tiras son chicas para mirar de a dos.</td><td class="win">Los dos, sentados lado a lado.</td></tr>
-   <tr><th>Cómo informa</th><td>Texto: guiones y listas.</td><td>Texto en tiras; el color ordena, pero no explica.</td><td class="win">Imágenes que explican: el cuerpo quieto, la sala del velorio, el cielo de hoy.</td></tr>
-   <tr><th>Lo del adulto</th><td>En otra página («izquierda para ti»).</td><td>Al reverso: tiro y retiro.</td><td class="win">En el mismo pliego, abajo, siempre igual.</td></tr>
-   <tr><th>Edades</th><td>4 pestañas × 2 páginas = 16 guiones.</td><td>Una tira por edad.</td><td class="win">Un solo libro. Lo que cambia por edad es una línea en la franja.</td></tr>
-   <tr><th>Cuándo sirve</th><td>Antes de hablar, como consulta rápida.</td><td>Antes de hablar.</td><td class="win">Durante la conversación, y se puede volver a leer las semanas siguientes.</td></tr>
-   <tr><th>Se parece a</th><td>Una guía de bolsillo, un torpedo.</td><td>Un muestrario.</td><td class="win">Un álbum ilustrado: lo que el niño ya conoce.</td></tr>
+   <tr><th>Quién lo mira</th><td>El adulto, en las primeras horas.</td><td class="win">El adulto y el niño, sentados lado a lado.</td></tr>
+   <tr><th>Cómo informa</th><td class="win">Frases cortas por etapa, con íconos y franja de color por edad. Se consulta en segundos.</td><td>Imágenes que explican: el cuerpo quieto, la sala del velorio, el cielo de hoy.</td></tr>
+   <tr><th>Lo del adulto</th><td>Arriba, en el reverso de la hoja anterior.</td><td>Abajo, en la misma página, siempre igual.</td></tr>
+   <tr><th>Edades</th><td>Una hoja por edad, todas juntas en un objeto.</td><td>Un libro por edad: la familia recibe solo el que necesita.</td></tr>
+   <tr><th>Cuándo sirve</th><td>La noticia y los ritos.</td><td>De la noticia en adelante; se vuelve a abrir en las semanas y las fechas.</td></tr>
+   <tr><th>Con el resto del kit</th><td>Remite al libro y la caja en la hoja «Para todos».</td><td>El último pliego de cada libro puede ser la primera página de «Así era».</td></tr>
   </tbody>
  </table></div>
 </div></section>
@@ -193,25 +252,64 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}
  <p class="lede">Cuando un grupo no avanza, casi siempre es porque cada persona imagina una escena de uso distinta. Primero se acuerda la escena; después se discute el formato.</p>
  <p class="frase">CERCA es <span class="bl"></span> que usan <span class="bl"></span> y <span class="bl"></span> cuando <span class="bl"></span>, para <span class="bl"></span>.</p>
  <ol class="steps">
-  <li><h3>Una frase, 20 minutos</h3><p>Cada persona completa la frase de arriba sola, en papel. Se leen en voz alta y se elige <b>una</b>. Esa frase manda sobre todo lo demás; si una idea no le sirve, se deja para después.</p></li>
-  <li><h3>Congelar el contenido</h3><p>Los textos de la libreta ya están bien investigados. Se declaran <b>cerrados</b> por una semana: no se discute qué decir, solo cómo se ve y cómo se usa.</p></li>
-  <li><h3>Un pliego por persona</h3><p>Cada una bocetea <b>un solo pliego</b> (la noticia, el velorio, las preguntas…) en tamaño real, a mano, en una hora. Se pegan en la pared en orden y se ve el libro entero.</p></li>
-  <li><h3>Probar, no opinar</h3><p>Se prueba el libro de papel con una pareja adulto‑niño (o un juego de roles entre ustedes). Se anota <b>dónde mira el niño</b> y <b>dónde se traba el adulto</b>. Se decide con eso, no con gustos.</p></li>
-  <li><h3>Roles claros</h3><p>Una persona cuida el texto, otra la ilustración, otra la producción (tamaño, papel, encuadernación, costo), otra la prueba con usuarios. Cada decisión tiene dueña.</p></li>
+  <li><h3>Una frase, 20 minutos</h3><p>Cada persona completa la frase de arriba sola, en papel. Se leen en voz alta y se elige <b>una</b>. Esa frase manda sobre todo lo demás.</p></li>
+  <li><h3>Congelar el contenido</h3><p>Los textos por edad ya están. Se declaran <b>cerrados</b> hasta que los revise el psicólogo infantil: no se discute qué decir, solo cómo se ve y cómo se usa.</p></li>
+  <li><h3>Un pliego por persona</h3><p>Cada una bocetea <b>un pliego</b> en tamaño real, a mano, en una hora. Se pegan en la pared en orden y se ve el libro entero.</p></li>
+  <li><h3>Probar, no opinar</h3><p>Se prueba con una pareja adulto‑niño, o con un juego de roles. Se anota <b>dónde mira el niño</b> y <b>dónde se traba el adulto</b>. Se decide con eso.</p></li>
+  <li><h3>Roles claros</h3><p>Una persona cuida el texto, otra la ilustración, otra la producción, otra la prueba con usuarios. Cada decisión tiene dueña.</p></li>
  </ol>
 </div></section>
 
-<footer class="wrap">Bocetos de ilustración hechos en código: son para discutir la estructura, no son el arte final. Los textos vienen de la libreta CERCA del grupo y de sus fuentes (Fundación Mi Lugar Seguro / FMLC, Pon El Hombro, Chile Crece Contigo, UNICEF, Sant Joan de Déu).</footer>
+<footer class="wrap">Bocetos de ilustración hechos en código: son para discutir la estructura, no son el arte final. Los textos por edad vienen del ayuda memoria del grupo (8 dic 2026) y están pendientes de validar con un psicólogo infantil.</footer>
 
 <script>
 const $=id=>document.getElementById(id);
 const NM='<span class="nm"></span>';
 const PT=`<span class="ic"><svg viewBox="0 0 20 20"><circle cx="10" cy="6" r="3.4" fill="#fff"/><path d="M3.5 18c0-4 2.9-6.6 6.5-6.6s6.5 2.6 6.5 6.6" fill="#fff"/></svg></span>`;
 const pt=(...ls)=>`<div class="pt">${PT}<div>${ls.map(l=>`<p>${l}</p>`).join('')}</div></div>`;
-const A=a=>`<span class="age">${a}</span>`;
 const G=(vb,inner,f='wb')=>`<svg viewBox="${vb}" preserveAspectRatio="xMidYMid meet"><g filter="url(#${f})">${inner}</g></svg>`;
+const FULL=(bg,inner,after='')=>`<svg class="full" viewBox="0 0 300 426" preserveAspectRatio="xMidYMid slice"><rect width="300" height="426" fill="${bg}"/><g filter="url(#wb)">${inner}</g>${after}</svg>`;
 
-/* ---------- la flor de la rueda, en 6 etapas ---------- */
+/* ---------- sistema del grupo: etapas y edades ---------- */
+const STI={
+ noticia:`<path d="M7 8h26a4 4 0 0 1 4 4v13a4 4 0 0 1-4 4H19l-8 6v-6H7a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z" fill="currentColor"/>`,
+ ritos:`<path d="M9 13 14 6h6l5 7-3 23h-10Z" fill="currentColor"/><rect x="26" y="8" width="11" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="31.5" cy="13.5" r="2.4" fill="currentColor"/><path d="M28 20q3.5-4 7 0" fill="currentColor"/>`,
+ semanas:`<rect x="6" y="5" width="28" height="30" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 5v30M6 20h28" stroke="currentColor" stroke-width="3"/><path d="M6 5q8 8 3 30M34 5q-8 8-3 30" fill="currentColor" opacity=".35"/>`,
+ viene:`<path d="M20 38V22" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="15" r="11" fill="currentColor"/><circle cx="12" cy="22" r="6" fill="currentColor"/><circle cx="28" cy="22" r="6" fill="currentColor"/>`,
+ todos:`<path d="M20 4l4.7 9.6 10.6 1.5-7.7 7.5 1.8 10.5L20 28.1l-9.4 5 1.8-10.5-7.7-7.5 10.6-1.5Z" fill="currentColor"/>`};
+const st=k=>`<svg viewBox="0 0 40 40" aria-hidden="true">${STI[k]}</svg>`;
+const STN={noticia:'La noticia',ritos:'Los ritos',semanas:'Primeras semanas',viene:'Lo que viene',todos:'Para todos'};
+const CI={
+ bloque:`<path d="M20 5 34 12v16L20 35 6 28V12Z" fill="currentColor" opacity=".55"/><path d="M20 5 34 12 20 19 6 12Z" fill="currentColor"/><path d="M20 19v16" stroke="#fff" stroke-width="1.6" opacity=".7"/>`,
+ corazon:`<path d="M20 34S5 25 5 15a7.5 7.5 0 0 1 15-2 7.5 7.5 0 0 1 15 2c0 10-15 19-15 19Z" fill="currentColor"/>`,
+ raiz:`<path d="M20 22V8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M20 12C12 12 9 6 9 4c6 0 11 3 11 8ZM20 15c7 0 10-5 10-7-5 0-10 2-10 7Z" fill="currentColor"/><path d="M4 22h32" stroke="currentColor" stroke-width="2" opacity=".5"/><path d="M20 22q0 8-7 13M20 22q2 9 9 12M20 22v14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+ manos:`<path d="M8 36V20a3 3 0 0 1 6 0v-9a3 3 0 0 1 6 0v-2a3 3 0 0 1 6 0v3a3 3 0 0 1 6 0v15c0 6-4 9-10 9h-6c-5 0-8-2-8-0Z" fill="currentColor"/>`,
+ estrella:STI.todos};
+const ci=k=>`<svg viewBox="0 0 40 40" aria-hidden="true">${CI[k]}</svg>`;
+
+const AGES={
+ '2-4':{n:'2 a 4 años',s:'2–4',c:'Lo concreto',ac:'#DD4124',fg:'#fff',ic:'bloque',kid:.74,
+  intro:'Todavía no sabe que morir es para siempre. Su libro explica con cosas que se ven: el cuerpo que ya no se mueve, la caja, la foto. Mucha imagen y frases que se pueden repetir igual cada vez.',
+  ent:'Todavía no sabe que la muerte es para siempre. Puede preguntar muchas veces dónde está o cuándo vuelve.',
+  nec:'La verdad, simple y repetida. Sus rutinas de siempre y un adulto conocido cerca.',
+  cuentos:['<i>El árbol de los recuerdos</i>, Britta Teckentrup','<i>¿Dónde está el abuelo?</i>, Mar Cortina']},
+ '5-7':{n:'5 a 7 años',s:'5–7',c:'La emoción',ac:'#E27142',fg:'#2b2a33',ic:'corazon',kid:.9,
+  intro:'Empieza a entender que es para siempre, y puede creer que fue su culpa o temer que otros mueran. Su libro pone las emociones en imágenes que puede apuntar, y le da opciones para elegir.',
+  ent:'Empieza a entender que la muerte es para siempre, pero puede creer que algo que pensó o hizo la causó.',
+  nec:'Saber que no fue su culpa, y que le cuentes antes lo que va a ver y oír.',
+  cuentos:['<i>El pato, la muerte y el tulipán</i>, Wolf Erlbruch','<i>Para siempre</i>, Camino García']},
+ '8-10':{n:'8 a 10 años',s:'8–10',c:'El sentido',ac:'#6A3E97',fg:'#fff',ic:'raiz',kid:1.06,
+  intro:'Sabe que la muerte es para siempre y quiere saber cómo y por qué. Su libro tiene más preguntas y más espacio para escribir: es un libro para conversar y para hacer cosas con las manos.',
+  ent:'Sabe que la muerte es para siempre y que le pasa a todos. Quiere saber cómo y por qué.',
+  nec:'Respuestas verdaderas y poder participar en la despedida.',
+  cuentos:['<i>El corazón y la botella</i>, Oliver Jeffers','<i>La hora del cuco</i>, Clara Redondo (gratuito en PDF)']},
+ '11-14':{n:'11 a 14 años',s:'11–14',c:'Ser parte',ac:'#F1A6DC',fg:'#2b2a33',ic:'manos',kid:1.22,teen:1,
+  intro:'Entiende la muerte como un adulto. Un libro ilustrado le quedaría chico: el suyo es casi una libreta, con tipografía firme, pocas imágenes y espacio para decidir cómo quiere ser parte.',
+  ent:'Entiende la muerte como un adulto, pero la vive con la intensidad de su edad. Se enterará de detalles por otros.',
+  nec:'Los hechos completos, que le pregunten en vez de decidir por él o ella, y espacio con sus amigos.',
+  cuentos:['<i>Un monstruo viene a verme</i>, Patrick Ness','<i>Lo que se va</i>, Quinteros y Montenegro (Chile)']}};
+
+/* ---------- la flor ---------- */
 const FC=['#6d7fd6','#8b8fd0','#b49ac4','#d99a86','#e3876c','#e06b55'];
 function flower(i,{ground=true,weather=true}={}){const c=FC[i],h=96+i*30,top=292-h,L=12+i*6,W=5+i*2.2,sp=10+i*11,n=5;
  const leaf=(y,rot,sc)=>`<path transform="translate(100 ${y}) rotate(${rot}) scale(${sc})" d="M0 0C10-10 30-12 40-2 30 8 10 8 0 0Z" fill="#8ea487"/>`;
@@ -228,34 +326,34 @@ function flower(i,{ground=true,weather=true}={}){const c=FC[i],h=96+i*30,top=292
  return g}
 const fl=(i,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${flower(i)}</g>`;
 
-/* ---------- personas: formas simples, ojos cerrados ---------- */
-const SK='#efcfb6',HR='#4a3b33';
+/* ---------- personas ---------- */
+const SK='#efcfb6',HR='#4a3b33',KH='#7a4a33';
 function head(x,y,r,hair=HR,tilt=0){return `<g transform="rotate(${tilt} ${x} ${y})"><circle cx="${x}" cy="${y}" r="${r}" fill="${SK}"/><path d="M${x-r} ${y-1}a${r} ${r} 0 0 1 ${2*r} 0q-${r*.9} -${r*.55} -${2*r} 0Z" fill="${hair}"/><path d="M${x-r*.45} ${y+r*.2}q${r*.16} ${r*.14} ${r*.32} 0M${x+r*.13} ${y+r*.2}q${r*.16} ${r*.14} ${r*.32} 0" stroke="#5a4636" stroke-width="${r*.09}" fill="none" stroke-linecap="round"/></g>`}
-function stand(x,y,s,c,hair){/* y = pies */const r=14*s;return `<path d="M${x-15*s} ${y-30*s}v${30*s}M${x+6*s} ${y-30*s}v${30*s}" stroke="#4b4a55" stroke-width="${7*s}" stroke-linecap="round"/><path d="M${x-20*s} ${y-28*s}q-2-${36*s} ${20*s}-${42*s}q${22*s} ${6*s} ${20*s} ${42*s}Z" fill="${c}"/>`+head(x,y-86*s,r,hair)}
+const back=(x,y,r,hair)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${hair}"/>`;
+function stand(x,y,s,c,hair){const r=14*s;return `<path d="M${x-15*s} ${y-30*s}v${30*s}M${x+6*s} ${y-30*s}v${30*s}" stroke="#4b4a55" stroke-width="${7*s}" stroke-linecap="round"/><path d="M${x-20*s} ${y-28*s}q-2-${36*s} ${20*s}-${42*s}q${22*s} ${6*s} ${20*s} ${42*s}Z" fill="${c}"/>`+head(x,y-86*s,r,hair)}
 const tear=(x,y,s=1)=>`<path d="M${x} ${y}q${3*s} ${5*s} 0 ${8*s}q-${3*s}-${3*s} 0-${8*s}Z" fill="#6d9ee0"/>`;
+const bubble=(x,y,w,t,fs=15,fill='#fff')=>`<g><rect x="${x}" y="${y}" width="${w}" height="${fs*2}" rx="${fs}" fill="${fill}"/><path d="M${x+18} ${y+fs*2-1}l-4 9 12-9Z" fill="${fill}"/><text x="${x+w/2}" y="${y+fs*1.36}" font-family="Patrick Hand" font-size="${fs}" fill="#2b2a33" text-anchor="middle">${t}</text></g>`;
 
 /* ---------- ilustraciones ---------- */
-const SC={};
-SC.cover=G('0 0 300 260',`
- <ellipse cx="150" cy="236" rx="130" ry="10" fill="#e9d9c6"/>
- <path d="M44 186h212M58 186v46M242 186v46" stroke="#9b8068" stroke-width="7" stroke-linecap="round"/>
- <path d="M52 176h196" stroke="#b89a7d" stroke-width="10" stroke-linecap="round"/>
+function cover(k){const s=AGES[k].kid,cy=176,kh=(58*s)|0;
+ return G('0 0 300 260',`<ellipse cx="150" cy="236" rx="130" ry="10" fill="#e9d9c6"/>
+ <path d="M44 186h212M58 186v46M242 186v46" stroke="#9b8068" stroke-width="7" stroke-linecap="round"/><path d="M52 176h196" stroke="#b89a7d" stroke-width="10" stroke-linecap="round"/>
  <path d="M168 174q-4-60 22-66q26 6 22 66Z" fill="#7c8fbd"/>${head(190,90,17,HR,-6)}
  <path d="M178 172q8 30 0 58M200 172q6 30 2 58" stroke="#4b4a55" stroke-width="8" stroke-linecap="round" fill="none"/>
- <path d="M126 174q-3-38 16-42q19 4 15 42Z" fill="#e2a07d"/>${head(142,116,12.5,'#7a4a33',10)}
- <path d="M136 174q3 18 0 32M148 174q4 18 3 32" stroke="#4b4a55" stroke-width="6" stroke-linecap="round" fill="none"/>
- <path d="M154 150q14 -4 22 -10" stroke="#7c8fbd" stroke-width="9" stroke-linecap="round" fill="none"/>
+ <path d="M${141-19*s} ${cy-2}q-3-${kh*.66} ${19*s}-${kh*.72}q${19*s} ${kh*.07} ${15*s} ${kh*.72}Z" fill="#e2a07d"/>${head(142,cy-kh*.72-12.5*s,12.5*s,KH,10)}
+ <path d="M${136-2*s} 174q3 ${18*s} 0 ${32*s+8}M${148+2*s} 174q4 ${18*s} 3 ${32*s+8}" stroke="#4b4a55" stroke-width="${6*s}" stroke-linecap="round" fill="none"/>
+ <path d="M${154+2*s} ${cy-kh*.5}q14 -4 22 -10" stroke="#7c8fbd" stroke-width="9" stroke-linecap="round" fill="none"/>
  <path d="M96 52q8-16 22-8q12-14 26 0q14 2 7 16H101q-12-2-5-8Z" fill="#cfd6e6"/>
  ${[[106,72],[124,80],[142,72]].map(([x,y])=>`<path d="M${x} ${y}l-3 9" stroke="#8aa0d6" stroke-width="3" stroke-linecap="round"/>`).join('')}
- ${fl(0,62,96,.3)}`);
+ ${fl(0,62,96,.3)}`)}
 
-SC.antes=[
+const ANTES=[
  G('0 0 120 70',`<path d="M10 8h70a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H36l-14 12v-12H10a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8Z" fill="#3f5aa8"/><text x="45" y="34" font-family="Patrick Hand" font-size="18" fill="#fff" text-anchor="middle">murió</text><text x="104" y="22" font-family="Patrick Hand" font-size="11" fill="#9aa" text-anchor="middle">se fue</text><text x="104" y="44" font-family="Patrick Hand" font-size="11" fill="#9aa" text-anchor="middle">se durmió</text><path d="M90 20h28M88 42h32" stroke="#d9826b" stroke-width="2"/>`),
- G('0 0 120 70',`<path d="M30 66q-2-30 14-34q16 4 14 34Z" fill="#7c8fbd"/>${head(44,22,11)}<path d="M62 66q-2-20 11-23q12 3 10 23Z" fill="#e2a07d"/>${head(73,34,8.5,'#7a4a33',8)}<path d="M54 46q8 2 14 0" stroke="#7c8fbd" stroke-width="6" stroke-linecap="round" fill="none"/>`),
+ G('0 0 120 70',`<path d="M30 66q-2-30 14-34q16 4 14 34Z" fill="#7c8fbd"/>${head(44,22,11)}<path d="M62 66q-2-20 11-23q12 3 10 23Z" fill="#e2a07d"/>${head(73,34,8.5,KH,8)}<path d="M54 46q8 2 14 0" stroke="#7c8fbd" stroke-width="6" stroke-linecap="round" fill="none"/>`),
  G('0 0 120 70',`${head(60,36,22)}<path d="M52 44q-4 8 0 14q4-6 0-14Z" fill="#6d9ee0"/><path d="M76 40q-3 7 0 12q3-5 0-12Z" fill="#6d9ee0"/>`),
  G('0 0 120 70',`<text x="60" y="56" font-family="Patrick Hand" font-size="62" fill="#3f5aa8" text-anchor="middle">?</text><text x="92" y="30" font-family="Patrick Hand" font-size="14" fill="#2b2a33">no sé</text>`)];
 
-SC.noticia=`<svg class="full" viewBox="0 0 300 426" preserveAspectRatio="xMidYMid slice"><rect width="300" height="426" fill="#cfdbea"/><g filter="url(#wb)">
+const NOTICIA=FULL('#cfdbea',`
  <rect x="44" y="44" width="124" height="128" rx="6" fill="#33466f"/><path d="M106 44v128M44 108h124" stroke="#cfdbea" stroke-width="7"/>
  <circle cx="140" cy="76" r="11" fill="#e8ecf6"/>
  ${[[60,60],[84,86],[70,130],[124,124],[150,150],[96,150],[130,96]].map(([x,y])=>`<path d="M${x} ${y}l-3 10" stroke="#8aa0d6" stroke-width="2.5" stroke-linecap="round"/>`).join('')}
@@ -263,36 +361,35 @@ SC.noticia=`<svg class="full" viewBox="0 0 300 426" preserveAspectRatio="xMidYMi
  <rect x="20" y="236" width="200" height="66" rx="22" fill="#8f9fc5"/><rect x="14" y="282" width="214" height="56" rx="18" fill="#7a8cb7"/><path d="M34 336v26M208 336v26" stroke="#5f6f98" stroke-width="8" stroke-linecap="round"/>
  <path d="M126 288q-6-82 34-92q40 10 34 92Z" fill="#4f6290"/>${head(160,176,21,HR,-8)}
  <path d="M140 290h58v10h-58Z" fill="#3e3d48"/><path d="M190 296q16 8 18 64M170 296q10 20 8 64" stroke="#3e3d48" stroke-width="12" stroke-linecap="round" fill="none"/>
- <path d="M96 292q-4-52 26-56q28 4 24 56Z" fill="#e2a07d"/>${head(126,222,16,'#7a4a33',14)}
+ <path d="M96 292q-4-52 26-56q28 4 24 56Z" fill="#e2a07d"/>${head(126,222,16,KH,14)}
  <path d="M108 292q-8 22-2 44M126 292q-2 24 6 42" stroke="#4b4a55" stroke-width="8" stroke-linecap="round" fill="none"/>
  <path d="M146 220q-30 30-44 44" stroke="#4f6290" stroke-width="13" stroke-linecap="round" fill="none"/>
  <path d="M0 392h300v34H0Z" fill="#b8c7dc"/><ellipse cx="128" cy="396" rx="96" ry="10" fill="#a9b9d1"/>
- ${fl(0,10,330,.28)}</g></svg>`;
+ ${fl(0,10,330,.28)}`);
 
-function ic(k,on){const c=on?{a:'#e2a07d',b:'#7c8fbd',l:'#d9826b'}:{a:'#c3c6cc',b:'#a9adb5',l:'transparent'};
- const m=on?'':'';
+function ic(k,on){const c=on?{a:'#e2a07d',b:'#7c8fbd'}:{a:'#c3c6cc',b:'#a9adb5'};
  if(k==='respira')return G('0 0 120 90',`<path d="M60 10v26" stroke="${c.b}" stroke-width="6" stroke-linecap="round"/><path d="M56 34C34 28 24 52 26 70c2 14 22 14 28 2Z" fill="${c.a}"/><path d="M64 34c22-6 32 18 30 36-2 14-22 14-28 2Z" fill="${c.a}"/>${on?'<path d="M84 14q8-6 16 0q8 6 16 0M88 28q6-4 12 0q6 4 12 0" stroke="#7c8fbd" stroke-width="3" fill="none" stroke-linecap="round"/>':''}`);
  if(k==='come')return G('0 0 120 90',`<path d="M18 46h84q-6 36-42 36t-42-36Z" fill="${c.a}"/><path d="M92 12 70 48" stroke="${c.b}" stroke-width="6" stroke-linecap="round"/><ellipse cx="94" cy="10" rx="7" ry="5" fill="${c.b}" transform="rotate(-58 94 10)"/>${on?'<path d="M40 36q-6-8 0-16q6-8 0-16M56 36q-6-8 0-16" stroke="#d9826b" stroke-width="3" fill="none" stroke-linecap="round"/>':''}`);
- if(k==='camina')return G('0 0 120 90',on?`<g transform="rotate(-14 40 56)"><ellipse cx="40" cy="58" rx="12" ry="22" fill="${c.a}"/>${[0,1,2,3].map(j=>`<circle cx="${30+j*6.5}" cy="${30-(j===0?0:j*1.2)}" r="${j?3:4}" fill="${c.a}"/>`).join('')}</g><g transform="rotate(10 82 42)"><ellipse cx="82" cy="44" rx="12" ry="22" fill="${c.a}"/>${[0,1,2,3].map(j=>`<circle cx="${72+j*6.5}" cy="${16-(j===0?0:j*1.2)}" r="${j?3:4}" fill="${c.a}"/>`).join('')}</g><path d="M14 84h18M46 84h18M78 84h18" stroke="#d9826b" stroke-width="3" stroke-linecap="round"/>`
-  :`<ellipse cx="46" cy="58" rx="12" ry="22" fill="${c.a}"/>${[0,1,2,3].map(j=>`<circle cx="${36+j*6.5}" cy="${30-(j===0?0:j*1.2)}" r="${j?3:4}" fill="${c.a}"/>`).join('')}<ellipse cx="76" cy="58" rx="12" ry="22" fill="${c.a}"/>${[0,1,2,3].map(j=>`<circle cx="${86-j*6.5}" cy="${30-(j===0?0:j*1.2)}" r="${j?3:4}" fill="${c.a}"/>`).join('')}`);
+ const toes=(x,y,d=1)=>[0,1,2,3].map(j=>`<circle cx="${x+d*j*6.5}" cy="${y-(j?j*1.2:0)}" r="${j?3:4}" fill="${c.a}"/>`).join('');
+ if(k==='camina')return G('0 0 120 90',on?`<g transform="rotate(-14 40 56)"><ellipse cx="40" cy="58" rx="12" ry="22" fill="${c.a}"/>${toes(30,30)}</g><g transform="rotate(10 82 42)"><ellipse cx="82" cy="44" rx="12" ry="22" fill="${c.a}"/>${toes(72,16)}</g><path d="M14 84h18M46 84h18M78 84h18" stroke="#d9826b" stroke-width="3" stroke-linecap="round"/>`
+  :`<ellipse cx="46" cy="58" rx="12" ry="22" fill="${c.a}"/>${toes(36,30)}<ellipse cx="76" cy="58" rx="12" ry="22" fill="${c.a}"/>${toes(86,30,-1)}`);
  if(k==='habla')return G('0 0 120 90',`<path d="M20 10h80a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10H50l-18 16V64H20a10 10 0 0 1-10-10V20a10 10 0 0 1 10-10Z" fill="${on?'#fff':'#e4e6ea'}" stroke="${c.b}" stroke-width="5"/>${on?'<circle cx="40" cy="37" r="5" fill="#d9826b"/><circle cx="60" cy="37" r="5" fill="#d9826b"/><circle cx="80" cy="37" r="5" fill="#d9826b"/>':''}`)}
 
-SC.velorio=`<svg class="full" viewBox="0 0 300 426" preserveAspectRatio="xMidYMid slice"><rect width="300" height="426" fill="#e7e5df"/><g filter="url(#wb)">
+const VELORIO=FULL('#e7e5df',`
  <rect y="300" width="300" height="126" fill="#d5cfc2"/>
  <rect x="226" y="128" width="58" height="172" rx="4" fill="#b5c6bd"/><circle cx="238" cy="220" r="4" fill="#6b6a78"/>
  <rect x="232" y="100" width="46" height="20" rx="4" fill="#8ea487"/><path d="M244 110h22m-7-6 7 6-7 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
  ${stand(98,250,.95,'#8a8a99')}${stand(150,246,1,'#7d7368','#6b5a4a')}${tear(158,170)}
+ <rect x="170" y="186" width="30" height="36" rx="3" fill="#fff" transform="rotate(4 185 204)"/><rect x="175" y="191" width="20" height="22" fill="#cdd3e0" transform="rotate(4 185 204)"/>
  <path d="M40 276h168M60 276v48M188 276v48" stroke="#8a7158" stroke-width="7" stroke-linecap="round"/>
  <rect x="34" y="238" width="180" height="38" rx="8" fill="#a98b6d"/><path d="M34 250h180" stroke="#937658" stroke-width="3"/>
  ${[[70,232,'#e7a1a0'],[86,226,'#f2d28a'],[102,233,'#fff'],[118,226,'#e7a1a0'],[134,232,'#c9b3e0'],[150,227,'#fff'],[166,233,'#f2d28a']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="8" fill="${c}"/>`).join('')}
  <path d="M62 236q50 8 112 0" stroke="#8ea487" stroke-width="5" fill="none"/>
  ${[16,212].map(x=>`<rect x="${x}" y="230" width="12" height="70" rx="3" fill="#f6efe1"/><path d="M${x+6} 214q6 8 0 14q-6-6 0-14Z" fill="#f3b35a"/>`).join('')}
  ${stand(80,402,.98,'#7c8fbd')}
- <g transform="translate(118 402)"><path d="M-6 -24v24M6 -24v24" stroke="#4b4a55" stroke-width="5" stroke-linecap="round"/><path d="M-12 -22q-2-26 12-30q14 4 12 30Z" fill="#e2a07d"/>${head(0,-62,11,'#7a4a33',-6)}</g>
- <path d="M96 352q10 8 14 0" stroke="#7c8fbd" stroke-width="6" stroke-linecap="round" fill="none"/>
- </g>
- ${[[124,256,1],[118,212,2],[124,128,3],[254,90,4],[44,300,5]].map(([x,y,n])=>`<g><circle cx="${x}" cy="${y}" r="11" fill="#2b2a33"/><text x="${x}" y="${y+4.5}" font-family="Nunito" font-weight="800" font-size="13" fill="#fff" text-anchor="middle">${n}</text></g>`).join('')}
- </svg>`;
+ <g transform="translate(118 402)"><path d="M-6 -24v24M6 -24v24" stroke="#4b4a55" stroke-width="5" stroke-linecap="round"/><path d="M-12 -22q-2-26 12-30q14 4 12 30Z" fill="#e2a07d"/>${head(0,-62,11,KH,-6)}</g>
+ <path d="M96 352q10 8 14 0" stroke="#7c8fbd" stroke-width="6" stroke-linecap="round" fill="none"/>`,
+ [[124,256,1],[118,212,2],[124,128,3],[254,90,4],[44,300,5]].map(([x,y,n])=>`<g><circle cx="${x}" cy="${y}" r="11" fill="#2b2a33"/><text x="${x}" y="${y+4.5}" font-family="Nunito" font-weight="800" font-size="13" fill="#fff" text-anchor="middle">${n}</text></g>`).join(''));
 
 const WX={
  lluvia:`<path d="M30 40q6-18 24-12q10-16 30-6q18-2 18 14q4 14-12 14H34q-16-2-4-10Z" fill="#9fb2d8"/>${[[44,62],[62,66],[80,62]].map(([x,y])=>`<path d="M${x} ${y}l-4 12" stroke="#5f82cf" stroke-width="4" stroke-linecap="round"/>`).join('')}`,
@@ -303,6 +400,7 @@ const WX={
 const wx=k=>G('0 0 120 90',WX[k]);
 
 const QI={
+ como:`<circle cx="30" cy="30" r="26" fill="#cfdbea"/><circle cx="27" cy="27" r="10" fill="none" stroke="#3f5aa8" stroke-width="4"/><path d="M34 34l9 9" stroke="#3f5aa8" stroke-width="5" stroke-linecap="round"/>`,
  donde:`<circle cx="30" cy="30" r="26" fill="#cfdbea"/><path d="M30 14a10 10 0 0 1 10 10c0 8-10 20-10 20S20 32 20 24a10 10 0 0 1 10-10Z" fill="#3f5aa8"/><circle cx="30" cy="24" r="4" fill="#cfdbea"/>`,
  vuelve:`<circle cx="30" cy="30" r="26" fill="#dfe0ea"/><path d="M18 34a13 13 0 1 0 4-13" stroke="#3f5aa8" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 14l8 8-10 3Z" fill="#3f5aa8"/>`,
  culpa:`<circle cx="30" cy="30" r="26" fill="#ecdfe4"/><path d="M30 46S14 36 14 25a8 8 0 0 1 16-3a8 8 0 0 1 16 3c0 11-16 21-16 21Z" fill="#d9826b"/>`,
@@ -318,107 +416,189 @@ const mi=k=>G('0 0 40 40',MI[k],'wb2');
 const PK={
  dibujo:`<rect x="10" y="12" width="40" height="36" rx="3" fill="#fff" stroke="#2b2a33" stroke-width="2.5"/><path d="M16 40q8-14 14-6t14-10" stroke="#d9826b" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="40" cy="22" r="4" fill="#f2c04a"/>`,
  flor:`<path d="M30 54V28" stroke="#5f7559" stroke-width="3"/>${[0,72,144,216,288].map(a=>`<ellipse cx="30" cy="12" rx="6" ry="9" fill="#e7a1a0" transform="rotate(${a} 30 22)"/>`).join('')}<circle cx="30" cy="22" r="5" fill="#f2c04a"/>`,
- carta:`<rect x="8" y="16" width="44" height="30" rx="3" fill="#fff" stroke="#2b2a33" stroke-width="2.5"/><path d="M8 18l22 16 22-16" stroke="#2b2a33" stroke-width="2.5" fill="none"/><path d="M30 30s-5-3-5-6a2.6 2.6 0 0 1 5-1a2.6 2.6 0 0 1 5 1c0 3-5 6-5 6Z" fill="#d9826b"/>`};
+ carta:`<rect x="8" y="16" width="44" height="30" rx="3" fill="#fff" stroke="#2b2a33" stroke-width="2.5"/><path d="M8 18l22 16 22-16" stroke="#2b2a33" stroke-width="2.5" fill="none"/><path d="M30 30s-5-3-5-6a2.6 2.6 0 0 1 5-1a2.6 2.6 0 0 1 5 1c0 3-5 6-5 6Z" fill="#d9826b"/>`,
+ leer:`<path d="M30 18q-10-6-22-4v32q12-2 22 4q10-6 22-4V14q-12-2-22 4Z" fill="#fff" stroke="#2b2a33" stroke-width="2.5"/><path d="M30 18v32" stroke="#2b2a33" stroke-width="2"/><path d="M14 24h10M14 30h10M36 24h10M36 30h10" stroke="#d9826b" stroke-width="2"/>`,
+ puerta:`<rect x="16" y="8" width="28" height="44" rx="2" fill="#b5c6bd" stroke="#2b2a33" stroke-width="2.5"/><circle cx="38" cy="32" r="2.4" fill="#2b2a33"/>`,
+ estrella:`<path d="M30 6l6.8 13.8 15.2 2.2-11 10.7 2.6 15.1L30 40.6l-13.6 7.2L19 32.7 8 22l15.2-2.2Z" fill="#f2c04a"/>`,
+ pajaro:`<ellipse cx="28" cy="34" rx="16" ry="11" fill="#7c8fbd"/><circle cx="42" cy="24" r="8" fill="#7c8fbd"/><path d="M49 24l7 2-7 3Z" fill="#f2a04a"/><circle cx="44" cy="22" r="1.6" fill="#fff"/><path d="M18 30q8-12 18 0" fill="#5b6aa8"/><path d="M12 32 4 28l6 8Z" fill="#7c8fbd"/>`,
+ piedra:`<path d="M10 42q-2-14 12-20q14-6 24 4q8 10 2 18q-8 6-22 4q-14-1-16-6Z" fill="#b8b2a8"/><path d="M22 30q6-3 12 0" stroke="#fff" stroke-width="2" opacity=".6" fill="none"/>`};
 const pk=k=>G('0 0 60 60',PK[k],'wb2');
 
-SC.queda=`<svg class="full" viewBox="0 0 300 426" preserveAspectRatio="xMidYMid slice"><rect width="300" height="426" fill="#f8dcc0"/><g filter="url(#wb)">${fl(5,150,6,.62)}</g></svg>`;
+const REPITE=FULL('#e8e6e0',`
+ <rect y="330" width="300" height="96" fill="#d9d2c6"/>
+ <ellipse cx="150" cy="346" rx="120" ry="12" fill="#c9c0b2"/>
+ <path d="M150 342q-6-70 30-80q36 10 30 80Z" fill="#7c8fbd"/>${head(180,240,20,HR,-6)}
+ <path d="M150 340h66" stroke="#4b4a55" stroke-width="12" stroke-linecap="round"/>
+ <path d="M92 342q-4-46 22-50q24 4 22 50Z" fill="#e2a07d"/>${head(114,276,15,KH,8)}
+ <path d="M136 312q12 4 20 -4" stroke="#e2a07d" stroke-width="8" stroke-linecap="round" fill="none"/>
+ ${bubble(22,58,128,'¿Dónde está?')}${bubble(40,112,140,'¿Cuándo vuelve?')}${bubble(22,166,128,'¿Dónde está?')}
+ ${bubble(158,176,124,'Murió. No vuelve.',13,'#dfe6f3')}`);
 
-/* ---------- pliegos ---------- */
-const P=(cls,bg,k,inner,n,extra='')=>`<div class="pg ${cls}" style="--bg:${bg};--k:${k}" ${extra}><div class="in">${inner}</div>${n?`<span class="pgn">${n}</span>`:''}</div>`;
-const S=[];
-S.push({id:'s1',t:'Tapa',book:'single',pages:[
- P('cover','#fffaf3','#2b2a33',`<div class="kid" style="text-align:center"><h1>CERCA</h1><p class="sub">Un libro para leer juntos<br>cuando alguien murió de repente</p></div><div style="margin:2cqi -4cqi 0">${SC.cover}</div><p class="own">Este libro es de <span class="bl" style="min-width:8em"></span></p>`)],
- why:[`<b>Qué cambia:</b> el libro es del niño o niña («este libro es de…»), no «la libreta para hablar con». El adulto se lo regala y lo leen juntos; eso ya es parte del cuidado.`,
- `<span class="ref">Referentes: la tapa casi vacía y la figura sola sobre blanco de <i>El pato, la muerte y el tulipán</i>; la ilustración plana y cercana de <i>Es así</i>.</span>`]});
-S.push({id:'s2',t:'Antes de abrir · solo para ti',pages:[
+const CUIDA=FULL('#ebe6dc',`
+ <rect x="170" y="52" width="104" height="124" rx="6" fill="#f6efe1"/><path d="M222 52v124M170 114h104" stroke="#ebe6dc" stroke-width="6"/>
+ <circle cx="250" cy="80" r="12" fill="#f2c04a" opacity=".8"/>
+ <rect y="352" width="300" height="74" fill="#d8d0c2"/>
+ ${stand(140,370,1.5,'#8a7fa8')}
+ <path d="M106 370v-30M122 370v-30" stroke="#4b4a55" stroke-width="7" stroke-linecap="round"/>
+ <path d="M100 340q-4-40 14-44q18 4 14 44Z" fill="#e2a07d"/>${head(114,282,13,KH,12)}
+ <path d="M124 310q10 6 8 20" stroke="#e2a07d" stroke-width="8" stroke-linecap="round" fill="none"/>
+ <path d="M150 268q-10 30-26 34" stroke="#8a7fa8" stroke-width="10" stroke-linecap="round" fill="none"/>`);
+
+const ESTRELLA=FULL('url(#dusk)',`
+ ${[[40,60,2],[90,30,1.6],[250,40,2],[200,90,1.4],[30,140,1.4],[270,130,1.8],[140,70,1.2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".8"/>`).join('')}
+ <path d="M190 74l8 16 18 3-13 12 3 18-16-8-16 8 3-18-13-12 18-3Z" fill="#f8d36a"/>
+ <circle cx="198" cy="100" r="40" fill="#f8d36a" opacity=".18"/>
+ <path d="M-10 350q90-80 180-40t150 20V430H-10Z" fill="#8ea487"/><path d="M-10 380q120-40 320 0V430H-10Z" fill="#7a9174"/>
+ <path d="M96 322q-4-40 22-44q24 4 22 44Z" fill="#4f6290"/>${back(118,262,18,HR)}
+ <path d="M140 324q-3-28 16-31q18 3 16 31Z" fill="#c9786a"/>${back(156,280,13,KH)}
+ <path d="M134 300q8-4 12 2" stroke="#4f6290" stroke-width="8" stroke-linecap="round" fill="none"/>
+ <path d="M150 270q20-60 40-150" stroke="#fff" stroke-width="2" stroke-dasharray="3 6" opacity=".6" fill="none"/>`);
+
+const BOTELLA=FULL('#ebe7de',`
+ <rect y="330" width="300" height="96" fill="#d8d0c2"/>
+ <g transform="translate(30 140)"><rect x="10" y="40" width="90" height="140" rx="22" fill="#cfe0dc" opacity=".7" stroke="#8fa7a0" stroke-width="4"/><rect x="30" y="16" width="50" height="28" rx="4" fill="#8a7158"/><path d="M55 136S34 122 34 108a10 10 0 0 1 21-4a10 10 0 0 1 21 4c0 14-21 28-21 28Z" fill="#b9a2a2"/></g>
+ <path d="M146 250h18m-6-7 7 7-7 7" stroke="#2b2a33" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+ <g transform="translate(170 140)"><rect x="10" y="40" width="90" height="140" rx="22" fill="#cfe0dc" opacity=".5" stroke="#8fa7a0" stroke-width="4"/><rect x="62" y="6" width="50" height="28" rx="4" fill="#8a7158" transform="rotate(28 87 20)"/><path d="M55 30S30 14 30 -2a12 12 0 0 1 25-5a12 12 0 0 1 25 5c0 16-25 32-25 32Z" fill="#e06b55"/><path d="M38 80q8-14 16-2M60 64q6-10 12 0" stroke="#e06b55" stroke-width="3" fill="none" opacity=".5"/></g>`);
+
+const VELA=FULL('#f6dcc2',`
+ <circle cx="96" cy="150" r="80" fill="#ffe6b8" opacity=".5"/>
+ <rect y="300" width="300" height="126" fill="#c9a27e"/><rect y="292" width="300" height="14" fill="#b38c69"/>
+ <rect x="76" y="200" width="40" height="96" rx="4" fill="#fbf4e8"/><path d="M96 200v-12" stroke="#2b2a33" stroke-width="3"/><path d="M96 152q12 16 0 34q-12-18 0-34Z" fill="#f3b35a"/><path d="M96 166q5 8 0 16q-5-8 0-16Z" fill="#fff2c4"/>
+ <g transform="rotate(-6 196 220)"><rect x="150" y="150" width="92" height="116" rx="4" fill="#fff"/><rect x="160" y="160" width="72" height="80" fill="#e8ddd0"/><circle cx="196" cy="190" r="14" fill="#d9c3ac"/><path d="M172 240q0-26 24-26t24 26Z" fill="#d9c3ac"/></g>
+ <g transform="rotate(8 100 330)"><rect x="40" y="306" width="120" height="74" rx="4" fill="#fff"/><path d="M40 310l60 36 60-36" stroke="#d9c3ac" stroke-width="3" fill="none"/><path d="M100 340s-7-5-7-10a3.6 3.6 0 0 1 7-1a3.6 3.6 0 0 1 7 1c0 5-7 10-7 10Z" fill="#e06b55"/></g>`);
+
+/* ---------- páginas ---------- */
+const P=(cls,bg,k,inner,stg)=>`<div class="pg ${cls}" style="--bg:${bg};--k:${k}">${stg?`<span class="stmark">${st(stg)}</span>`:''}<div class="in">${inner}</div><span class="pgn"></span></div>`;
+const kid=(...ps)=>`<div class="kid">${ps.join('')}</div>`;
+const lines=n=>`<div class="lines">${'<i></i>'.repeat(n)}</div>`;
+
+function covers(k){const a=AGES[k];return{id:'tapa',stg:'',t:'Tapa',book:'single',pages:[
+ P('cover','#fffaf3','#2b2a33',`<div class="kid" style="text-align:center;font-family:'Patrick Hand'"><h1>CERCA</h1><p class="sub">Un libro para leer juntos<br>cuando alguien murió de repente</p></div><div style="margin:0 2cqi">${cover(k)}</div><p class="own">Este libro es de <span class="bl" style="min-width:8em"></span></p><div class="cband">${ci(a.ic)}${a.n} <span>· ${a.c}</span></div>`)],
+ why:[`<b>La franja de color dice la edad</b>, como en el escalón. El niño de la tapa crece de un libro a otro: el adulto reconoce de un vistazo cuál es el suyo.`]}}
+
+function antes(k){const a=AGES[k];return{id:'antes',stg:'',t:'Antes de abrir · solo para ti',pages:[
  P('adultpg','#f6f7fb','',`<p class="tag">Para ti · antes de abrir</p><div class="grid2">
-  <div class="card">${SC.antes[0]}<b>Dile la verdad.</b>«Murió». No «se fue» ni «se durmió».</div>
-  <div class="card">${SC.antes[1]}<b>Pronto y cerca.</b>En un lugar tranquilo, sentados lado a lado.</div>
-  <div class="card">${SC.antes[2]}<b>Puedes llorar.</b>Le muestras que la pena se comparte.</div>
-  <div class="card">${SC.antes[3]}<b>«No lo sé» también es verdad.</b></div></div>`,1),
- P('adultpg','#f6f7fb','',`<p class="tag">Para ti · cómo se usa</p>
-  <div style="font:600 3.4cqi/1.45 Nunito;color:var(--ink)"><p style="margin:0 0 .6em">Lee en voz alta la letra grande. <b>La letra chica azul, abajo, es solo para ti.</b> Léela en silencio antes de dar vuelta la página.</p><p style="margin:0">No hay que leerlo de una vez. Cada pliego es un momento: la noticia, el velorio, las semanas que siguen y lo que queda.</p></div>
-  <div class="fill"><div>Cómo le dice a quien murió (tata, mamá, tío Juan…)</div><div>Quién lo va a acompañar en el velorio</div></div>
-  <p style="font:600 3cqi/1.4 Nunito;color:var(--adult);margin-top:auto"><b>Tú también estás de duelo.</b> Pide a alguien que te acompañe cuando se lo cuentes. Si hay más de un niño o niña, lean juntos y deja que cada uno pregunte a su ritmo.</p>`,2)],
- why:[`<b>Qué cambia:</b> las 5 reglas de «Lo que necesitas saber» quedan en 4 tarjetas con dibujo, que se reconocen de un vistazo. Es el único pliego solo para el adulto, y tiene otro color para que el niño sepa que no es suyo.`,
- `<span class="ref">Viene de la libreta actual (págs. 1–2). Las fuentes coinciden: decir «murió», pronto, con un adulto conocido.</span>`]});
-S.push({id:'s3',t:'La noticia',pages:[
- P('','#cfdbea','',SC.noticia,3),
- P('','#e3eaf3','#26365f',`<div class="kid"><p class="k2">Te tengo que contar algo muy triste.</p><p class="k1">${NM}<br>murió.</p><p class="k3" style="margin-top:.8em">Puedes llorar, preguntar o quedarte callado. Yo estoy aquí contigo.</p></div>
- ${pt(`<b>Dilo así, corto.</b> Repite la misma frase cada vez que pregunte.`,`${A('5–7')}agrega «no fue culpa de nadie».`,`${A('8+')}cuéntale cómo pasó, antes de que lo escuche afuera.`)}`,4)],
- why:[`<b>Qué cambia:</b> el niño mira una escena que le pasa a él: un adulto que lo abraza. La frase cabe en una página. Las variaciones por edad son una línea cada una, no una pestaña entera.`,
- `<span class="ref">Referentes: el color frío inicial de <i>Mi Cuaderno de Duelo</i>; el ritmo de una sola idea por página de <i>El pato, la muerte y el tulipán</i>.</span>`]});
-S.push({id:'s4',t:'Qué quiere decir «murió»',pages:[
- P('','#eef1f5','#2b2a33',`<div class="kid"><p class="k2">Cuando estaba vivo, su cuerpo…</p></div><div class="icons">
-  <figure>${ic('respira',1)}<figcaption>respiraba</figcaption></figure><figure>${ic('come',1)}<figcaption>comía</figcaption></figure>
-  <figure>${ic('camina',1)}<figcaption>caminaba</figcaption></figure><figure>${ic('habla',1)}<figcaption>hablaba</figcaption></figure></div>`,5),
- P('','#e6e8ec','#2b2a33',`<div class="kid"><p class="k2">Ahora su cuerpo dejó de funcionar.</p></div><div class="icons">
-  <figure>${ic('respira',0)}<figcaption>no respira</figcaption></figure><figure>${ic('come',0)}<figcaption>no come</figcaption></figure>
-  <figure>${ic('camina',0)}<figcaption>no camina</figcaption></figure><figure>${ic('habla',0)}<figcaption>no habla</figcaption></figure></div>
-  <div class="kid k3">No siente frío ni dolor.<br>No va a volver.</div>
-  ${pt(`${A('2–4')}esta es la página más importante. Van a volver a ella muchas veces: déjalo.`)}`,6)],
- why:[`<b>Qué cambia:</b> «el cuerpo dejó de funcionar» deja de ser una frase abstracta. Los mismos cuatro dibujos, primero con color y movimiento, después quietos y grises: el niño ve la diferencia antes de leerla. Es la lógica de la rueda (el ahora / lo que queda), en papel.`,
- `<span class="ref">Referentes: la explicación concreta del cuerpo que recomiendan Pon El Hombro y Sant Joan de Déu; la claridad sin adornos de <i>¿Así es la muerte?</i></span>`]});
-S.push({id:'s5',t:'Lo que vas a ver',pages:[
- P('','#e7e5df','',SC.velorio,7),
- P('','#efede6','#2b2a33',`<div class="kid"><p class="k2">En el velorio vas a ver…</p></div>
-  <ul class="legend kid"><li><span class="d">1</span><span>Una caja. Adentro está el cuerpo de ${NM}, quieto.</span></li><li><span class="d">2</span><span>Flores y velas.</span></li><li><span class="d">3</span><span>Gente que llora, o que se ríe. Las dos cosas están bien.</span></li><li><span class="d">4</span><span>La puerta. Puedes salir cuando quieras.</span></li><li><span class="d">5</span><span><span class="bl"></span> va a estar contigo todo el rato.</span></li></ul>
-  <div class="kid k3" style="margin-top:3cqi">¿Quieres llevarle algo?</div>
-  <div class="pick"><figure>${pk('dibujo')}un dibujo</figure><figure>${pk('flor')}una flor</figure><figure>${pk('carta')}una carta</figure></div>
-  ${pt(`<b>Muéstrale este dibujo antes de ir.</b> Que ir o no ir sea su decisión.`,`${A('11–14')}pregúntale cómo quiere participar: hablar, elegir música o mirar desde atrás.`)}`,8)],
- why:[`<b>Qué cambia:</b> «cuéntale antes qué va a ver» se vuelve un mapa con números: el niño puede señalar, preguntar y anticipar. Elegir qué llevar le da algo que hacer con las manos.`,
- `<span class="ref">Referentes: las historias sociales con imágenes que se usan para anticipar situaciones nuevas; <i>Wonder Ponder</i>, donde el lector elige y señala.</span>`]});
-S.push({id:'s6',t:'Lo que sientes',pages:[
- P('','#ece7de','#2b2a33',`<div class="kid"><p class="k2">Después pueden pasar muchas cosas por dentro.</p></div><div class="wx">
-  <figure>${wx('lluvia')}<figcaption>pena<small>ganas de llorar</small></figcaption></figure>
-  <figure>${wx('tormenta')}<figcaption>rabia<small>ganas de gritar o pegar</small></figcaption></figure>
-  <figure>${wx('viento')}<figcaption>miedo<small>de que le pase a alguien más</small></figcaption></figure>
-  <figure>${wx('niebla')}<figcaption>no sé<small>no sentir nada también pasa</small></figcaption></figure>
-  <figure>${wx('sol')}<figcaption>ganas de jugar<small>también está bien</small></figcaption></figure></div>`,9),
- P('','#f3ebdd','#2b2a33',`<div class="kid"><p class="k2">Hoy mi cielo está así:</p></div><div class="sky">dibújalo<br>o apunta uno</div>
-  <div class="kid k3">Todo eso puede pasar el mismo día. Todo está bien.<br>Si yo lloro, es porque lo quería mucho.</div>
-  ${pt(`<b>Es normal</b> que juegue como si nada, que pregunte lo mismo o que vuelva a hacerse pipí.`,`${A('8–10')}puede esconder su pena para cuidarte. Dile que no tiene que hacerlo.`)}`,10)],
- why:[`<b>Qué cambia:</b> el niño no tiene que encontrar la palabra; apunta un cielo. Sirve igual para un niño de 3 que no habla mucho y para uno de 10 que no quiere hablar. Esta página se vuelve a abrir en las semanas que siguen.`,
- `<span class="ref">Referentes: la metáfora visual de la emoción en <i>Vacío</i> (Anna Llenas); la pena que se esconde de <i>El corazón y la botella</i>.</span>`]});
-S.push({id:'s7',t:'Las preguntas',pages:[
- P('','#f6e6d1','#2b2a33',`<div class="kid"><p class="k2" style="margin-bottom:.6em">Me puedes preguntar…</p></div>
-  ${[['donde','¿Dónde está?'],['vuelve','¿Va a volver?'],['culpa','¿Fue mi culpa?'],['tu','¿Tú también te vas a morir?'],['feliz','¿Puedo estar feliz?']].map(([k,q])=>`<div class="qrow"><div class="q">${qi(k)}<span class="bub">${q}</span></div></div>`).join('')}`,11),
- P('','#f8e3c9','#4a3222',`<div class="kid"><p class="k2" style="margin-bottom:.6em;visibility:hidden">.</p></div>
-  <div class="qrow"><p class="a">Su cuerpo está en <span class="bl"></span>. En nuestra familia creemos que <span class="bl"></span>.</p></div>
-  <div class="qrow"><p class="a">No. Morir es para siempre.</p></div>
-  <div class="qrow"><p class="a">No. Nada de lo que pensaste, dijiste o hiciste lo causó.</p></div>
-  <div class="qrow"><p class="a">Espero vivir mucho, mucho tiempo. Y si algo me pasa, <span class="bl"></span> te cuida.</p></div>
-  <div class="qrow"><p class="a">Sí. Estar feliz no quiere decir que lo olvidaste.</p></div>
-  ${pt(`<b>Si no sabes, di «no lo sé».</b> También es verdad.`)}`,12)],
- why:[`<b>Qué cambia:</b> pregunta a la izquierda, respuesta a la derecha, en la misma línea: se lee de corrido, sin dar vuelta nada. Esto reemplaza el tiro y retiro de la pantonera. Los espacios en blanco son para lo que cada familia cree.`,
- `<span class="ref">Referentes: el formato de preguntas abiertas de <i>¿Así es la muerte?</i> (Wonder Ponder); las preguntas frecuentes que listan Chile Crece Contigo y UNICEF.</span>`]});
-S.push({id:'s8',t:'Lo que queda',pages:[
- P('','#f8dcc0','',SC.queda+`<div class="in" style="justify-content:flex-end"><div class="polaroid"><div>pega aquí una foto de ${NM}</div></div></div>`,13),
- P('','#fbe5cf','#4a3222',`<div class="kid"><p class="k1" style="font-size:7.6cqi">${NM} te quería mucho.</p><p class="k3">Lo que nos acordamos:</p></div>
-  <div class="mem"><div>${mi('comida')}<span>su comida favorita</span></div><div>${mi('cancion')}<span>una canción</span></div><div>${mi('decia')}<span>algo que siempre decía</span></div><div>${mi('lugar')}<span>un lugar donde fuimos</span></div></div>
-  ${pt(`<b>En las fechas especiales</b> vuelvan a esta página: una vela, una carta, una foto.`,`${A('5–7')}armen una caja con cosas suyas. ${A('11–14')}conversen qué se publica en redes.`)}`,14)],
- why:[`<b>Qué cambia:</b> el libro termina en lo que queda, no en una lista de tareas. El color llegó al cálido y la flor de la rueda está abierta: el niño ve el paso del tiempo sin que nadie se lo explique.`,
- `<span class="ref">Referentes: el frío que se vuelve cálido de <i>Mi Cuaderno de Duelo</i>; el ciclo de <i>Es así</i>; la caja de recuerdos de Wonder Ponder.</span>`]});
-S.push({id:'s9',t:'Contratapa · tu red',pages:[
+  <div class="card">${ANTES[0]}<b>Dile la verdad.</b>«Murió». No «se fue», «se durmió» ni «está descansando».</div>
+  <div class="card">${ANTES[1]}<b>Pronto y cerca.</b>En un lugar tranquilo, sentados lado a lado.</div>
+  <div class="card">${ANTES[2]}<b>Puedes llorar.</b>No tiene que ser perfecto.</div>
+  <div class="card">${ANTES[3]}<b>«No sé» también es verdad.</b></div></div>
+  <p style="font:600 3cqi/1.4 Nunito;color:var(--adult);margin-top:auto"><b>Lee en voz alta la letra grande.</b> La letra chica azul, abajo, es solo para ti.</p>`),
+ P('adultpg','#f6f7fb','',`<p class="tag" style="color:${a.ac==='#F1A6DC'?'#b0548f':a.ac}">A los ${a.n} · ${a.c}</p>
+  <div class="who" style="--ac2:${a.ac==='#F1A6DC'?'#b0548f':a.ac}"><div><b>Qué entiende</b>${a.ent}</div><div><b>Qué necesita de ti</b>${a.nec}</div><div><b>Cuentos para leer después</b><ul>${a.cuentos.map(c=>`<li>${c}</li>`).join('')}</ul></div></div>
+  <div class="fill" style="margin-top:3cqi"><div>Cómo le dice a quien murió (tata, mamá, tío Juan…)</div></div>
+  <p style="font:600 3cqi/1.4 Nunito;color:var(--adult);margin-top:auto"><b>Tú también estás en duelo.</b> Pide que alguien te acompañe.</p>`)],
+ why:[`<b>Las 4 reglas para todas las edades</b> a la izquierda, con dibujo. A la derecha lo propio de esta edad: qué entiende, qué necesita y los cuentos del ayuda memoria.`]}}
+
+function todos(){return[{id:'todos',stg:'todos',t:'Para todos',pages:[
  P('adultpg','#f6f7fb','',`<p class="tag">Para ti · tu red</p>
-  <div class="card" style="background:#e8edf8"><b>Si tienes que salir antes de contarle</b>«Pasó algo y tengo que ir. Te quedas con <span class="bl"></span>. Te cuento apenas sepa.» Eso también es decir la verdad.</div>
-  <div style="font:600 3.2cqi/1.45 Nunito;color:var(--ink);margin-top:4cqi"><b>Para tu familia y el colegio:</b> le contamos que ${NM} murió. Usen la palabra «murió». Si pregunta, respondan con la verdad o díganle que me pregunte a mí.</div>
-  <div class="fill" style="margin-top:3cqi"><div>Ya le avisé a</div><div>Colegio / jardín</div></div>
-  <p style="font:600 3cqi/1.4 Nunito;color:var(--adult);margin-top:auto"><b>Pide ayuda</b> si después de unas semanas no duerme, no come o no juega: su pediatra o un psicólogo infantil pueden acompañarlos.</p>`,15),
- P('cover','#f3c58f','#4a3222',`<div style="flex:1;display:grid;place-items:center"><svg viewBox="0 0 200 300" style="width:58%"><g filter="url(#wb)">${flower(5,{weather:false})}</g></svg></div>
-  <p class="kid k3" style="text-align:center">No hay palabras perfectas.<br>Hay palabras verdaderas, dichas de cerca.</p>`,0)],
- why:[`<b>Qué cambia:</b> la red y la ayuda profesional quedan al final, donde el adulto las busca, y fuera de la vista del niño mientras leen.`,
- `<span class="ref">Viene de la libreta actual (pág. 11). La frase de la contratapa es de ustedes: es muy buena, merece estar sola.</span>`]});
+  <div class="card" style="background:#e8edf8"><b>Si todavía no sabes qué pasó</b>«Pasó algo y tengo que ir. Te quedas con <span class="bl"></span>. Te cuento apenas sepa.» Eso también es decir la verdad.</div>
+  <div class="card" style="margin-top:3.4cqi;border:.5cqi dashed #3f5aa866"><b>Para la familia y el colegio</b><span style="font-size:.9em;color:var(--mute)">Sácale una foto y compártela, así todos dicen lo mismo.</span>
+   <ul style="margin:.6em 0 0;padding-left:1.1em"><li>Le dijimos así: «${NM} murió». Usen esas palabras.</li><li>Eviten «se durmió», «está descansando» o «sé fuerte».</li><li>No hablen de los detalles delante de él o ella.</li><li>Al colegio: qué pasó, qué sabe y qué fechas pueden doler.</li></ul></div>`,'todos'),
+ P('adultpg','#f6f7fb','',`<p class="tag">Para ti · después</p>
+  <div style="font:600 3.3cqi/1.45 Nunito;color:var(--ink)"><p style="margin:0 0 .7em"><b>El duelo de un niño dura años.</b> Va a volver a preguntar a medida que crece y entiende más. Este libro se puede abrir de nuevo en las fechas.</p>
+  <p style="margin:0 0 .7em">El kit sigue con el libro de recuerdos <b>«Así era»</b>, que la familia llena, y la caja <b>«Lo que queda»</b>, con un objeto real y actividades para su edad.</p></div>
+  <div class="card" style="background:#e8edf8;margin-top:auto"><b>Si necesitas ayuda</b>Salud Responde <b style="display:inline">600 360 7777</b>. Fono Infancia: <i>número por verificar</i>.<br>Si en unas semanas no duerme, no come o no juega, pide ayuda a su pediatra o a un psicólogo infantil.</div>`,'todos')],
+ why:[`<b>Lo que vale para cualquier edad</b>, igual en los cuatro libros. La tarjeta para la familia y el colegio está pensada para fotografiarla y mandarla por WhatsApp.`]},
+ {id:'contratapa',stg:'',t:'Contratapa',book:'single',pages:[
+ P('cover','#f3c58f','#4a3222',`<div style="flex:1;display:grid;place-items:center"><svg viewBox="0 0 200 300" style="width:54%"><g filter="url(#wb)">${flower(5,{weather:false})}</g></svg></div>
+  <p class="kid k3" style="text-align:center;font-family:'Patrick Hand'">No hay palabras perfectas.<br>Hay palabras verdaderas, dichas de cerca.</p>
+  <p style="text-align:center;font:700 3cqi/1.4 Nunito;color:#4a3222;margin:3cqi 0 0">¿Te sirvió? Regálaselo a alguien que lo necesite.</p>`)],
+ why:[`La frase de ustedes merece estar sola. Abajo, la invitación a regalarlo que propone el ayuda memoria.`]}]}
 
-$('spreads').innerHTML=S.map((s,i)=>`<section class="sp" id="${s.id}"><div class="sphead"><span class="n">${i===0?'tapa':'pliego '+i}</span><h2>${s.t}</h2></div>
- <div class="book ${s.book||''}">${s.pages.join('')}</div><div class="why"><p>${s.why[0]}</p><p>${s.why[1]}</p></div></section>`).join('');
+/* ---------- libros por edad ---------- */
+const BOOK={};
+BOOK['2-4']=()=>[
+ {id:'noticia',stg:'noticia',t:'Decirle que murió',pages:[P('','#cfdbea','',NOTICIA),
+  P('','#e3eaf3','#26365f',kid(`<p class="k1">${NM}<br>murió.</p>`,`<p class="k2">Su cuerpo dejó de funcionar.</p>`,`<p class="k2">No va a volver.</p>`)+pt(`<b>Usa «murió»</b> y repítelo, igual, las veces que pregunte.`),'noticia')],
+  why:[`<b>La frase completa cabe en una página</b> y se puede leer igual cada vez. El niño mira una escena que le pasa a él: alguien que lo abraza.`,`<span class="ref">Texto del ayuda memoria, 2 a 4 años · La noticia.</span>`]},
+ {id:'cuerpo',stg:'noticia',t:'Qué quiere decir «murió»',pages:[
+  P('','#eef1f5','#2b2a33',kid(`<p class="k2">Cuando estaba vivo, su cuerpo…</p>`)+`<div class="icons"><figure>${ic('respira',1)}<figcaption>respiraba</figcaption></figure><figure>${ic('come',1)}<figcaption>comía</figcaption></figure><figure>${ic('camina',1)}<figcaption>caminaba</figcaption></figure><figure>${ic('habla',1)}<figcaption>hablaba</figcaption></figure></div>`),
+  P('','#e6e8ec','#2b2a33',kid(`<p class="k2">Ahora su cuerpo dejó de funcionar.</p>`)+`<div class="icons"><figure>${ic('respira',0)}<figcaption>no respira</figcaption></figure><figure>${ic('come',0)}<figcaption>no come</figcaption></figure><figure>${ic('camina',0)}<figcaption>no camina</figcaption></figure><figure>${ic('habla',0)}<figcaption>no habla</figcaption></figure></div>`+kid(`<p class="k3">No siente frío ni dolor.</p>`)+pt(`Van a volver a esta página muchas veces. Déjalo.`),'noticia')],
+  why:[`<b>Lo concreto, literal:</b> los mismos cuatro dibujos, primero con color y movimiento, después quietos y grises. El niño ve la diferencia antes de entender la palabra.`]},
+ {id:'ritos',stg:'ritos',t:'La despedida',pages:[P('','#e7e5df','',VELORIO),
+  P('','#efede6','#2b2a33',kid(`<p class="k2">Vamos a despedirnos de ${NM}. Su cuerpo va a estar quieto, en una caja.</p>`)+`<ul class="legend kid"><li><span class="d">1</span><span>La caja.</span></li><li><span class="d">2</span><span>Flores y velas.</span></li><li><span class="d">3</span><span>Gente que llora.</span></li><li><span class="d">4</span><span>La puerta para salir.</span></li><li><span class="d">5</span><span>Tú, con <span class="bl"></span>.</span></li></ul>`+pt(`<b>Si va, que un adulto lo acompañe solo a él o ella.</b> Puede jugar ahí.`),'ritos')],
+  why:[`<b>Un mapa para apuntar:</b> para esta edad basta nombrar cada cosa en dos palabras. El número 5 es su adulto, escrito con nombre.`]},
+ {id:'semanas',stg:'semanas',t:'Las preguntas que se repiten',pages:[P('','#e8e6e0','',REPITE),
+  P('','#f1ebdf','#2b2a33',kid(`<p class="k1" style="font-size:8cqi">Puedes preguntarme otra vez.</p>`,`<p class="k2">Siempre te lo voy a contar.</p>`,`<p class="k3" style="margin-top:1em">Hoy estoy…</p>`)+`<div class="pick" style="margin-top:0"><figure>${wx('lluvia')}triste</figure><figure>${wx('tormenta')}enojado</figure><figure>${wx('sol')}contento</figure></div>`+pt(`<b>Es normal</b> que repita preguntas, que juegue como si nada o que vuelva a hacerse pipí.`),'semanas')],
+  why:[`<b>La repetición se dibuja:</b> el niño ve que preguntar de nuevo está bien y que la respuesta es siempre la misma. Tres cielos para apuntar, sin necesidad de palabras.`]},
+ {id:'viene',stg:'viene',t:'Su foto',pages:[P('','#f8dcc0','',FULL('#f8dcc0',fl(5,150,6,.62))+`<div class="in" style="justify-content:flex-end"><div class="polaroid"><div>pega aquí una foto de ${NM}</div></div></div>`),
+  P('','#fbe5cf','#4a3222',kid(`<p class="k1" style="font-size:8cqi">Mira, este es ${NM}.</p>`,`<p class="k2">Te quería mucho.</p>`,`<p class="k3">Hagamos un dibujo juntos:</p>`)+`<div class="sky" style="border-radius:4cqi;aspect-ratio:1.3;width:100%;margin:1cqi 0 3cqi">dibujen aquí</div>`+pt(`<b>Fotos e historias, con naturalidad.</b> Nombrarlo no le hace daño.`),'viene')],
+  why:[`<b>Termina en lo que queda:</b> su foto y un dibujo hecho entre los dos. El color llegó al cálido y la flor está abierta.`]}];
 
-/* nombre en todas las páginas */
-const setBar=()=>document.documentElement.style.setProperty('--barh',document.querySelector('.bar').offsetHeight+'px');setBar();addEventListener('resize',setBar);
+BOOK['5-7']=()=>[
+ {id:'noticia',stg:'noticia',t:'Decirle que murió',pages:[P('','#cfdbea','',NOTICIA),
+  P('','#e3eaf3','#26365f',kid(`<p class="k1">${NM} murió.</p>`,`<p class="k2">No es culpa de nadie. Tampoco tuya.</p>`,`<p class="k3" style="margin-top:.6em">Nada de lo que pensaste o hiciste lo causó.</p>`)+pt(`<b>Dile que no pasó por algo que hizo o pensó.</b> A esta edad lo creen, aunque no lo digan.`),'noticia')],
+  why:[`<b>La culpa, primero y por escrito:</b> es lo que más necesita oír a esta edad, así que tiene su propia línea en letra grande.`,`<span class="ref">Texto del ayuda memoria, 5 a 7 años · La noticia.</span>`]},
+ {id:'sentir',stg:'noticia',t:'Lo que sientes',pages:[
+  P('','#ece7de','#2b2a33',kid(`<p class="k2">Puedes estar triste, enojado o con miedo.</p>`)+`<div class="wx"><figure>${wx('lluvia')}<figcaption>pena<small>ganas de llorar</small></figcaption></figure><figure>${wx('tormenta')}<figcaption>rabia<small>ganas de gritar o pegar</small></figcaption></figure><figure>${wx('viento')}<figcaption>miedo<small>de que le pase a alguien más</small></figcaption></figure><figure>${wx('niebla')}<figcaption>no sé<small>no sentir nada también pasa</small></figcaption></figure><figure>${wx('sol')}<figcaption>ganas de jugar<small>también está bien</small></figcaption></figure></div>`),
+  P('','#f3ebdd','#2b2a33',kid(`<p class="k2">Hoy mi cielo está así:</p>`)+`<div class="sky">dibújalo<br>o apunta uno</div>`+kid(`<p class="k3">Todo eso puede pasar el mismo día. Todo está bien.</p>`)+pt(`Vuelvan a esta página en las semanas que siguen. <b>Apuntar es más fácil que explicar.</b>`),'noticia')],
+  why:[`<b>La emoción es el concepto de esta edad.</b> Cinco cielos para apuntar, en vez de buscar la palabra.`,`<span class="ref">Referentes: <i>Vacío</i> (Anna Llenas), <i>El corazón y la botella</i>.</span>`]},
+ {id:'ritos',stg:'ritos',t:'Lo que vas a ver',pages:[P('','#e7e5df','',VELORIO),
+  P('','#efede6','#2b2a33',kid(`<p class="k2">Te cuento qué vas a ver.</p>`)+`<ul class="legend kid"><li><span class="d">1</span><span>Una caja. Adentro está el cuerpo de ${NM}, quieto.</span></li><li><span class="d">2</span><span>Flores, velas y su foto.</span></li><li><span class="d">3</span><span>Gente que llora, o que se ríe. Las dos cosas están bien.</span></li><li><span class="d">4</span><span>La puerta. Puedes salir cuando quieras.</span></li><li><span class="d">5</span><span><span class="bl"></span> va a estar contigo.</span></li></ul>`+kid(`<p class="k3" style="margin-top:2.6cqi">Tú eliges:</p>`)+`<div class="pick" style="margin-top:0"><figure>${pk('puerta')}voy</figure><figure>${pk('dibujo')}le hago un dibujo</figure></div>`+pt(`<b>Anticípale el lugar, la gente que llora y el cuerpo.</b> Que ir o no ir sea su decisión.`),'ritos')],
+  why:[`<b>Anticipar con un mapa</b> y dejarle elegir: ir, o hacerle un dibujo. Las dos opciones valen lo mismo en la página.`]},
+ {id:'semanas',stg:'semanas',t:'Quién me cuida',pages:[P('','#ebe6dc','',CUIDA),
+  P('','#f3ebdd','#2b2a33',kid(`<p class="k2">Yo estoy aquí y te voy a cuidar.</p>`,`<p class="k3">Las personas que me cuidan:</p>`)+`<div class="ring">${[[50,8],[90,36],[76,84],[24,84],[10,36]].map(([x,y])=>`<span style="left:${x}%;top:${y}%">nombre</span>`).join('')}<svg viewBox="0 0 60 80">${head(30,22,14,KH)}<path d="M12 78q-2-36 18-40q20 4 18 40Z" fill="#e2a07d"/></svg></div>`+pt(`<b>Puede temer que otros mueran</b> y no despegarse de ti. Dibujar su red le muestra que no está solo.`),'semanas')],
+  why:[`<b>El miedo a que otros mueran</b> se responde con algo que puede ver: un círculo de personas que lo cuidan, con sus nombres.`]},
+ {id:'viene',stg:'viene',t:'Algo que nos recuerde',pages:[P('','#f6c99a','',ESTRELLA),
+  P('','#fbe5cf','#4a3222',kid(`<p class="k2">Elijamos algo que nos recuerde a ${NM}.</p>`)+`<div class="pick four" style="gap:2cqi">${[['estrella','una estrella'],['flor','una flor'],['pajaro','un pájaro'],['piedra','una piedra']].map(([k,t])=>`<figure>${pk(k)}${t}</figure>`).join('')}</div>`+kid(`<p class="k3" style="margin-top:3cqi">Cuando veamos <span class="bl"></span>, nos acordamos de ${NM}.</p>`)+pt(`<b>Un símbolo le da una forma de nombrarlo</b> sin tener que decir «murió» cada vez.`),'viene')],
+  why:[`<b>Un símbolo elegido por el niño:</b> la estrella del ayuda memoria es una opción, no la única. Desde aquí se puede seguir en «Así era».`]}];
+
+BOOK['8-10']=()=>[
+ {id:'noticia',stg:'noticia',t:'Decirle que murió',pages:[P('','#cfdbea','',NOTICIA),
+  P('','#e3eaf3','#26365f',kid(`<p class="k2">Te tengo que contar algo difícil:</p>`,`<p class="k1" style="font-size:8.4cqi">${NM} murió hoy.</p>`,`<p class="k2">Pregúntame lo que quieras.</p>`)+`<p class="lbl">Mis preguntas</p>`+lines(3)+pt(`<b>Responde con la verdad.</b> Si no sabes algo, dilo.`),'noticia')],
+  why:[`<b>A esta edad quiere saber cómo y por qué</b>: la página deja espacio para que escriba sus preguntas, y vuelvan a ellas después.`,`<span class="ref">Texto del ayuda memoria, 8 a 10 años · La noticia.</span>`]},
+ {id:'preguntas',stg:'noticia',t:'Las preguntas',pages:[
+  P('','#e9edf3','#2b2a33',kid(`<p class="k2" style="margin-bottom:.6em">Me puedes preguntar…</p>`)+[['como','¿Cómo murió?'],['vuelve','¿Va a volver?'],['culpa','¿Fue culpa de alguien?'],['tu','¿Tú también te vas a morir?'],['feliz','¿Puedo estar feliz?']].map(([k,q])=>`<div class="qrow"><div class="q">${qi(k)}<span class="bub">${q}</span></div></div>`).join('')),
+  P('','#eef0f2','#26365f',kid(`<p class="k2" style="margin-bottom:.6em;visibility:hidden">.</p>`)+`<div class="qrow"><p class="a">Te cuento lo que sé: <span class="bl"></span>. Si no sé algo, te lo digo.</p></div><div class="qrow"><p class="a">No. Morir es para siempre.</p></div><div class="qrow"><p class="a">No fue tu culpa. Nada de lo que pensaste o hiciste lo causó.</p></div><div class="qrow"><p class="a">Espero vivir mucho tiempo. Y si algo me pasa, <span class="bl"></span> te cuida.</p></div><div class="qrow"><p class="a">Sí. Estar feliz no quiere decir que lo olvidaste.</p></div>`+pt(`<b>«No sé» también es verdad.</b>`),'noticia')],
+  why:[`<b>Pregunta a la izquierda, respuesta a la derecha, en la misma línea:</b> se lee de corrido, sin dar vuelta nada.`,`<span class="ref">Referente: el formato de preguntas de <i>¿Así es la muerte?</i> (Wonder Ponder).</span>`]},
+ {id:'ritos',stg:'ritos',t:'El velorio',pages:[P('','#e7e5df','',VELORIO),
+  P('','#efede6','#2b2a33',kid(`<p class="k2">Te explico cómo es un velorio.</p>`)+`<ul class="legend kid"><li><span class="d">1</span><span>El cuerpo de ${NM}, en una caja.</span></li><li><span class="d">2</span><span>Flores, velas y su foto.</span></li><li><span class="d">3</span><span>Gente que llora, conversa o se ríe.</span></li><li><span class="d">4</span><span>Puedes salir cuando quieras.</span></li><li><span class="d">5</span><span><span class="bl"></span> va a estar contigo.</span></li></ul>`+kid(`<p class="k3" style="margin-top:2.6cqi">¿Quieres ir? ¿Quieres hacer algo ahí?</p>`)+`<div class="pick" style="margin-top:0"><figure>${pk('carta')}una carta</figure><figure>${pk('flor')}una flor</figure><figure>${pk('leer')}leer algo</figure></div>`+pt(`<b>Puede llevar una carta, elegir una flor o leer algo.</b> Pregúntale; no lo decidas por él o ella.`),'ritos')],
+  why:[`<b>Participar le da sentido:</b> el mapa explica, y las tres opciones le dan un papel en la despedida.`]},
+ {id:'semanas',stg:'semanas',t:'No tienes que cuidarme',pages:[P('','#ebe7de','',BOTELLA),
+  P('','#f3ebdd','#2b2a33',kid(`<p class="k2">Puedes estar triste conmigo.</p>`,`<p class="k1" style="font-size:7.6cqi">No tienes que cuidarme.</p>`,`<p class="k3" style="margin-top:.8em">Cuando estoy triste, me ayuda:</p>`)+`<ul class="ck kid"><li>hablar contigo</li><li>dibujar o escribir</li><li>estar solo un rato</li><li>un abrazo</li><li>jugar o moverme</li></ul>`+pt(`<b>Puede esconder su pena para cuidarte</b>, o sentir rabia. Muéstrale que tú también estás triste, y que lo puedes sostener.`),'semanas')],
+  why:[`<b>Guardar la pena en una botella</b> es la imagen que puede reconocer. La lista le da formas concretas de sacarla.`,`<span class="ref">Referente: <i>El corazón y la botella</i>, Oliver Jeffers (con un dibujo propio).</span>`]},
+ {id:'viene',stg:'viene',t:'Una carta',pages:[P('','#f6dcc2','',VELA),
+  P('','#fbe5cf','#4a3222',kid(`<p class="k2">Escribámosle una carta a ${NM}.</p>`)+`<div class="letter kid"><p class="k3" style="margin:0 0 1cqi">Querido/a ${NM}:</p>${lines(6)}</div>`+pt(`<b>Una carta, su foto y una vela en las fechas.</b> Guárdenla en «Así era».`),'viene')],
+  why:[`<b>Hacer algo con las manos:</b> la carta es lo que el niño se lleva del libro, y lo que vuelve a abrir en las fechas.`]}];
+
+BOOK['11-14']=()=>[
+ {id:'noticia',stg:'noticia',t:'Lo que sé',pages:[
+  P('','#e3eaf3','#26365f',`<div class="quote" style="margin-top:auto;margin-bottom:auto">${NM} murió.<br><br>Te voy a contar <em>todo lo que sé.</em><br><br>Si no sé algo, te lo voy a decir.</div>`),
+  P('','#eaeef4','#26365f',`<p class="lbl" style="margin-top:0">Lo que sabemos</p>${lines(4)}<p class="lbl">Lo que todavía no sabemos</p>${lines(3)}<p class="lbl">Lo que quiero preguntar</p>${lines(2)}`+pt(`<b>No le ocultes lo importante.</b> Cuéntale antes de que lo sepa por otros o por redes. Incluye sus preguntas.`),'noticia')],
+  why:[`<b>Casi sin dibujos:</b> a esta edad un libro ilustrado le quedaría chico. La página es una conversación entre iguales: lo que se sabe, lo que no, y sus preguntas.`,`<span class="ref">Texto del ayuda memoria, 11 a 14 años · La noticia.</span>`]},
+ {id:'ritos',stg:'ritos',t:'Ser parte de la despedida',pages:[
+  P('','#ecebe5','#2b2a33',`<div class="quote" style="margin-top:auto;margin-bottom:auto">¿Cómo te gustaría <em>participar</em> en la despedida?</div>`+`<div style="width:40%;color:#d27fb6;margin:0 0 0 auto">${ci('manos')}</div>`),
+  P('','#f0eee8','#2b2a33',`<p class="lbl" style="margin-top:0">Me gustaría</p><ul class="ck kid">${[['leer','leer algo'],['','elegir una canción'],['','elegir una foto'],['','decir unas palabras'],['','estar, sin hacer nada'],['','no ir: también se puede']].map(([i,t])=>`<li>${t}</li>`).join('')}</ul><p class="lbl">Mi parte</p>${lines(3)}`+pt(`<b>Que decida.</b> Puede elegir una lectura, una canción o una foto. Respeta si no quiere ir.`),'ritos')],
+  why:[`<b>Ser parte:</b> en vez de un mapa del velorio, una lista para decidir. La pregunta está en grande; las opciones, para marcar.`]},
+ {id:'semanas',stg:'semanas',t:'Con quién hablar',pages:[
+  P('','#ece7de','#2b2a33',`<div class="quote" style="margin-top:auto;margin-bottom:auto">Podemos hablar.<br><br>O puedes hablar con <em>quien tú quieras.</em></div>`),
+  P('','#f3ebdd','#2b2a33',`<p class="lbl" style="margin-top:0">Con quién puedo hablar</p><div class="dates">${['Alguien de la familia','Un amigo o amiga','Alguien del colegio','Otra persona'].map(t=>`<div>${t}<i></i></div>`).join('')}</div>`+kid(`<p class="k3" style="margin-top:4cqi">A veces voy a querer estar solo o sola. También está bien.</p>`)+pt(`<b>Puede aislarse</b> o buscar a sus amigos más que a ti. No le pidas que sea el adulto de la casa. Avisa al colegio.`),'semanas')],
+  why:[`<b>Su red, no la tuya:</b> la página reconoce que puede preferir hablar con otros, y le da permiso para estar solo.`]},
+ {id:'viene',stg:'viene',t:'Cómo recordarlo',pages:[
+  P('','#f8dcc0','#4a3222',`<div class="quote" style="margin-top:auto;margin-bottom:auto;--qc:#4a3222">¿Qué quieres que hagamos para <em>recordar</em> a ${NM}?</div>`),
+  P('','#fbe5cf','#4a3222',`<p class="lbl" style="margin-top:0">Fechas</p><div class="dates">${['Su cumpleaños','El día que murió','Otra fecha'].map(t=>`<div>${t}<i></i></div>`).join('')}</div><p class="lbl">Lo que vamos a hacer</p>${lines(3)}<p class="lbl">Qué publicamos en redes</p>${lines(2)}`+pt(`<b>Que decida cómo honrarlo</b> en las fechas. Conversen antes qué se comparte en redes.`),'viene')],
+  why:[`<b>Decide él o ella:</b> las fechas y lo que harán quedan escritos. Incluye redes sociales, que a esta edad son parte del duelo.`]}];
+
+/* ---------- render ---------- */
+let AGE='2-4';
+function render(){const a=AGES[AGE];const R=document.documentElement.style;R.setProperty('--ac',a.ac);R.setProperty('--fg',a.fg);
+ const S=[covers(AGE),antes(AGE),...BOOK[AGE](),...todos()];
+ $('spreads').innerHTML=`<div class="agehead"><span style="color:${a.ac}">${ci(a.ic)}</span><div><h2>${a.n} · ${a.c}</h2><p>${a.intro}</p></div></div>`+
+ S.map(s=>`<section class="sp" id="${s.id}"><div class="sphead">${s.stg?`<span class="stg" style="--ac:${s.stg==='todos'?'#33263F':'#3f5aa8'}">${st(s.stg)}</span><span class="st" style="--ac:${s.stg==='todos'?'#33263F':'#3f5aa8'}">${STN[s.stg]}</span>`:''}<h2>${s.t}</h2></div>
+ <div class="book ${s.book||''} ${a.teen?'teen':''}">${s.pages.join('')}</div><div class="why">${s.why.map(w=>`<p>${w}</p>`).join('')}</div></section>`).join('');
+ let n=0;document.querySelectorAll('#spreads .pg').forEach(p=>{const e=p.querySelector('.pgn');if(p.classList.contains('cover'))e.remove();else e.textContent=++n});
+ $('stnav').innerHTML=[['tapa','Tapa'],['noticia','Noticia'],['ritos','Ritos'],['semanas','Semanas'],['viene','Lo que viene'],['todos','Para todos'],['formatos','Kit'],['grupo','Grupo']].map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
+ [...$('ages').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===AGE));
+ fillName()}
+$('ages').innerHTML=Object.entries(AGES).map(([k,a])=>`<button data-k="${k}" style="--c:${a.ac};--fg:${a.fg}"><span style="color:inherit;display:contents">${ci(a.ic)}</span>${a.s}<span>${a.c}</span></button>`).join('');
+$('ages').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;AGE=b.dataset.k;history.replaceState(null,'','#edad-'+AGE);render();const t=$('spreads').getBoundingClientRect().top+scrollY-(parseInt(getComputedStyle(document.documentElement).getPropertyValue('--barh'))||60);if(scrollY>t)scrollTo({top:t})});
+const setBar=()=>document.documentElement.style.setProperty('--barh',document.querySelector('.bar').offsetHeight+'px');addEventListener('resize',setBar);
 const who=$('who');
-const fillName=()=>{const v=who.value.trim();document.querySelectorAll('.nm').forEach(e=>e.textContent=v)};
+function fillName(){const v=who.value.trim();document.querySelectorAll('.nm').forEach(e=>e.textContent=v)}
 who.addEventListener('input',fillName);
 $('solo').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);$('spreads').classList.toggle('solo',on)});
+{const m=/edad-([\d-]+)/.exec(location.hash);if(m&&AGES[m[1]])AGE=m[1]}
+render();setBar();
 </script>
 </body>
 </html>
