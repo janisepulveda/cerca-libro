@@ -16,7 +16,7 @@
   --navh:64px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 8px)}
+html{scroll-padding-top:calc(var(--navh) + 8px)}
 body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:#F4F2EE;-webkit-font-smoothing:antialiased}
 .big{font-family:"Archivo Black",Poppins,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1}
 button{font:inherit;cursor:pointer}
@@ -49,7 +49,8 @@ button{font:inherit;cursor:pointer}
 .dlbtn.sm{font-size:13px;padding:8px 12px;background:#fff;color:var(--ind);border:2px solid var(--ind)}
 .dlbtn.sm:hover{background:var(--ind);color:#fff}
 /* pila cerrada */
-.stack{width:300px;filter:drop-shadow(0 18px 30px rgba(40,30,90,.18))}
+.stack{width:300px}
+.stack .cover,.stack #strips{box-shadow:0 14px 28px rgba(40,30,90,.14)}
 .cover{background:#fff;border-radius:4px 4px 0 0;overflow:hidden;position:relative}
 .cover .hd{background:var(--ind);color:#fff;text-align:right;padding:18px 18px 8px}
 .chipY{display:inline-block;background:var(--c24);color:var(--ink);font-family:"Archivo Black";font-size:10px;padding:4px 9px;border-radius:20px;margin-bottom:12px}
@@ -75,7 +76,7 @@ section.grp{padding:36px 0 28px}
 .ghead .arrows{display:flex;gap:6px;margin-left:auto}
 .ghead .arrows button{width:40px;height:40px;border-radius:50%;border:2px solid var(--ind);background:#fff;color:var(--ind);font-size:18px;line-height:1}
 .ghead .arrows button:hover{background:var(--ind);color:#fff}
-.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(16px,4vw,40px) 22px;scroll-padding:0 clamp(16px,4vw,40px);overscroll-behavior-x:contain}
+.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;touch-action:pan-x pan-y;padding:6px clamp(16px,4vw,40px) 22px;scroll-padding:0 clamp(16px,4vw,40px);-webkit-overflow-scrolling:touch}
 .row::after{content:"";flex:0 0 1px}
 @media (min-width:821px){
   .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));overflow:visible;scroll-snap-type:none;max-width:1180px;margin:0 auto;padding:6px 40px 22px}
@@ -439,7 +440,7 @@ const links=[...document.querySelectorAll('#tabs a')];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){
   links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id));
   if(en.target.id.startsWith('edad-'))lastAge=en.target.id.slice(5);
-  const on=links.find(l=>l.classList.contains('on')); if(on){const tb=on.parentElement;tb.scrollTo({left:on.offsetLeft-tb.offsetLeft-12,behavior:'smooth'})}
+  const on=links.find(l=>l.classList.contains('on')); if(on){const tb=on.parentElement;if(tb.scrollWidth>tb.clientWidth)tb.scrollLeft=on.offsetLeft-tb.offsetLeft-12}
 }})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section.grp').forEach(s=>io.observe(s));
 
@@ -457,8 +458,9 @@ try{said.value=localStorage.getItem('hdlm-dijimos')||''}catch(e){}
 said.addEventListener('input',()=>{try{localStorage.setItem('hdlm-dijimos',said.value)}catch(e){}});
 
 /* altura real de la barra */
-function navh(){document.documentElement.style.setProperty('--navh',document.querySelector('.nav').offsetHeight+'px')}
-addEventListener('resize',navh);navh();
+let lastNav=0,lastW=innerWidth;
+function navh(){const n=document.querySelector('.nav');if(!n)return;const h=n.offsetHeight;if(h!==lastNav){lastNav=h;document.documentElement.style.setProperty('--navh',h+'px')}}
+addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;navh()}});navh();
 function goTo(el,smooth=true){window.scrollTo({top:el.getBoundingClientRect().top+scrollY-document.querySelector('.nav').offsetHeight-8,behavior:smooth?'smooth':'auto'})}
 /* anclas internas sin scrollIntoView (en un iframe no debe mover la página de afuera) */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.mom)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();goTo(t);history.replaceState(null,'',a.getAttribute('href'))});
