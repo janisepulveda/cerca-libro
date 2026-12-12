@@ -70,7 +70,12 @@ section.grp{padding:36px 0 28px}
 .ghead .arrows button:hover{background:var(--ind);color:#fff}
 .row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px clamp(16px,4vw,40px) 22px;scroll-padding:0 clamp(16px,4vw,40px);overscroll-behavior-x:contain}
 .row::after{content:"";flex:0 0 1px}
-@media (min-width:1260px){.row{padding-left:calc((100vw - 1180px)/2 + 40px);scroll-padding-left:calc((100vw - 1180px)/2 + 40px)}}
+@media (min-width:821px){
+  .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));overflow:visible;scroll-snap-type:none;max-width:1180px;margin:0 auto;padding:6px 40px 22px}
+  .row::after{display:none}
+  .card{min-height:0}
+  .ghead .arrows{display:none}
+}
 
 /* ---------- tarjeta ---------- */
 .card{container-type:inline-size;flex:0 0 var(--cw);scroll-snap-align:start;background:#fff;display:flex;flex-direction:column;min-height:calc(var(--cw)*2.05);position:relative;box-shadow:0 1px 0 rgba(0,0,0,.06),0 10px 24px rgba(40,30,90,.08)}
@@ -144,6 +149,7 @@ footer a{color:#fff}
   .hero .txt{justify-self:stretch}
   .ghead .arrows{display:none}
 }
+@media (max-width:820px) and (hover:hover) and (pointer:fine){.ghead .arrows{display:flex;margin-left:0}}
 @media print{
   .nav,.ghead .arrows,.stack .hint{display:none}
   body{background:#fff}
@@ -364,8 +370,10 @@ main.addEventListener('click',e=>{
   const a=e.target.closest('[data-mom]'); if(!a)return;
   e.preventDefault();
   const card=document.getElementById(lastAge+'-'+a.dataset.mom);
-  document.getElementById('edad-'+lastAge).scrollIntoView({behavior:'smooth'});
-  setTimeout(()=>card.parentElement.scrollTo({left:card.offsetLeft-card.parentElement.firstElementChild.offsetLeft,behavior:'smooth'}),350);
+  const row=card.parentElement;
+  if(getComputedStyle(row).display==='grid'){goTo(card);return}
+  goTo(document.getElementById('edad-'+lastAge));
+  setTimeout(()=>row.scrollTo({left:card.offsetLeft-row.firstElementChild.offsetLeft,behavior:'smooth'}),350);
 });
 
 /* pestaña activa */
@@ -373,7 +381,7 @@ const links=[...document.querySelectorAll('#tabs a')];
 const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){
   links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+en.target.id));
   if(en.target.id.startsWith('edad-'))lastAge=en.target.id.slice(5);
-  const on=links.find(l=>l.classList.contains('on')); on&&on.scrollIntoView({block:'nearest',inline:'nearest'});
+  const on=links.find(l=>l.classList.contains('on')); if(on){const tb=on.parentElement;tb.scrollTo({left:on.offsetLeft-tb.offsetLeft-12,behavior:'smooth'})}
 }})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section.grp').forEach(s=>io.observe(s));
 
@@ -393,7 +401,10 @@ said.addEventListener('input',()=>{try{localStorage.setItem('hdlm-dijimos',said.
 /* altura real de la barra */
 function navh(){document.documentElement.style.setProperty('--navh',document.querySelector('.nav').offsetHeight+'px')}
 addEventListener('resize',navh);navh();
-if(location.hash){const t=document.querySelector(location.hash);t&&requestAnimationFrame(()=>t.scrollIntoView())}
+function goTo(el,smooth=true){window.scrollTo({top:el.getBoundingClientRect().top+scrollY-document.querySelector('.nav').offsetHeight-8,behavior:smooth?'smooth':'auto'})}
+/* anclas internas sin scrollIntoView (en un iframe no debe mover la página de afuera) */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.dataset.mom)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();goTo(t);history.replaceState(null,'',a.getAttribute('href'))});
+if(location.hash){const t=document.querySelector(location.hash);t&&requestAnimationFrame(()=>goTo(t,false))}
 </script>
 </body>
 </html>
